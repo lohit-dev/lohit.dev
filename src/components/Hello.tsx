@@ -52,7 +52,7 @@ export default function Hello() {
     }
 
     let done = false;
-    let animation: { destroy: () => void } | undefined;
+    let animation: ReturnType<Player['loadAnimation']> | undefined;
     const timers: number[] = [];
     const later = (fn: () => void, ms: number) => {
       timers.push(window.setTimeout(fn, ms));
