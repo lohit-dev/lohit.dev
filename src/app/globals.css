@@ -1357,6 +1357,10 @@ html.hello-skip .hello {
 html.hello-on {
   overflow: hidden;
 }
+html.hello-on .sec,
+html.hello-on .foot {
+  opacity: 0;
+}
 /* Hold the page's own entrance until the hello is done. */
 html.hello-on body *:not(.hello):not(.hello *) {
   animation-play-state: paused;

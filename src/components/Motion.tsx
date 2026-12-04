@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 /**
  * Entrances for everything below the hero. Each piece rises, wipes in, draws its
@@ -64,7 +64,22 @@ function countUp(el: HTMLElement) {
 }
 
 export default function Motion() {
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('hello-on')) {
+      setReady(true);
+      return;
+    }
+
+    const go = () => setReady(true);
+    window.addEventListener('hello-done', go, { once: true });
+    return () => window.removeEventListener('hello-done', go);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
 
@@ -121,7 +136,7 @@ export default function Motion() {
         marked.forEach((el) => reveal?.observe(el));
         root.classList.add('fx');
       }
-      root.classList.remove('pre');
+      root.classList.remove('pre', 'hello-on');
 
       seen = new IntersectionObserver(
         (entries) => {
@@ -136,7 +151,7 @@ export default function Motion() {
       document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => seen?.observe(el));
     } catch {
       root.classList.remove('fx');
-      root.classList.remove('pre');
+      root.classList.remove('pre', 'hello-on');
     }
 
     return () => {
@@ -152,7 +167,7 @@ export default function Motion() {
         wi.remove();
       });
     };
-  }, []);
+  }, [ready]);
 
   return null;
 }

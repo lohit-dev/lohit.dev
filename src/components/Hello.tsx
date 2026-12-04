@@ -65,7 +65,9 @@ export default function Hello() {
         sessionStorage.setItem('hello', '1');
       } catch {}
       setLeaving(true);
-      root.classList.remove('hello-on');
+      /* Let Motion start the page entrances as the hello overlay begins to fade. */
+      window.dispatchEvent(new Event('hello-done'));
+      later(() => root.classList.remove('hello-on'), 1500);
       later(() => setOpen(false), 1000);
     };
 
