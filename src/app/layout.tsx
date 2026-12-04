@@ -1,7 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { GeistSans } from 'geist/font/sans';
+import localFont from 'next/font/local';
 import { site } from '@/data/content';
 import './globals.css';
+
+const sfPro = localFont({
+  src: [
+    { path: '../fonts/SFProDisplay-Regular.woff', weight: '400', style: 'normal' },
+    { path: '../fonts/SFProDisplay-Medium.woff', weight: '500', style: 'normal' },
+    { path: '../fonts/SFProDisplay-Bold.woff', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-sf',
+  display: 'swap',
+});
 
 const title = `${site.name} | ${site.title}`;
 
@@ -79,7 +89,7 @@ const PRE =
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+    <html lang="en" className={sfPro.variable} suppressHydrationWarning>
       <head>
         {/* Hides everything below the opening statement until the page is ready, so things are painted in order:
             header, statement, then the rest as it scrolls into view. It lifts itself after 4 seconds at the latest. */}

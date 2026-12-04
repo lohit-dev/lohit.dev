@@ -1,3 +1,4 @@
+import Hello from '@/components/Hello';
 import Portfolio from '@/components/Portfolio';
 import { site } from '@/data/content';
 
@@ -70,6 +71,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Hello />
       <Portfolio />
     </>
   );
