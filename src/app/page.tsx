@@ -41,16 +41,14 @@ const jsonLd = {
       knowsLanguage: ['en', 'te', 'hi'],
       knowsAbout: [
         'Backend development',
-        'Go',
         'Rust',
         'TypeScript',
         'Node.js',
         'PostgreSQL',
         'Docker',
         'React',
-        'React Native',
         'Swift',
-        'Android',
+        'SwiftUI',
       ],
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'NRI Institute of Technology, Agiripalli' },
       address: {

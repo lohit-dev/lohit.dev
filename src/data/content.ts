@@ -14,11 +14,11 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/dinavahi-lohit-sai-192a382b1/',
   motto: 'Error 404: Perfection Not Found.',
   description:
-    'Dinavahi Lohith Sai is a software developer in Vijayawada building services in Go, Rust and TypeScript and apps in React Native, learning native iOS in Swift, looking for an SDE-1 role.',
+    'Dinavahi Lohith Sai is a software developer in Vijayawada building backends in Rust and TypeScript and native iOS apps in Swift and SwiftUI, looking for an SDE-1 role.',
 };
 
 export const hero = {
-  lead: 'Software developer building fast, reliable services in Go, Rust and TypeScript, and apps in React Native. Learning native iOS in Swift.',
+  lead: 'Software developer building fast, reliable backends in Rust and TypeScript, and native iOS apps in Swift and SwiftUI.',
   tail: 'Looking for an SDE-1 role.',
 };
 
@@ -106,7 +106,7 @@ export const experience = {
     duration: '16 months',
     company: 'Hashira.io',
     role: 'Software Development Intern, Hyderabad',
-    text: 'Built Go and Rust services for Garden.Finance, a cross-chain trading protocol: watcher services, real-time data pipelines and Spark and Lightning integrations. Also built Garden Analyzer, an MCP analytics bot, and a TypeScript arbitrage bot.',
+    text: 'Built Rust services, and some in Go, for Garden.Finance, a cross-chain trading protocol: watcher services, real-time data pipelines and Spark and Lightning integrations. Also built Garden Analyzer, an MCP analytics bot, and a TypeScript arbitrage bot.',
   },
   earlier: [
     {
@@ -131,9 +131,9 @@ export const experience = {
 };
 
 export const stack = {
-  core: 'Go, Rust and TypeScript, with Swift next.',
+  core: 'Rust and TypeScript for backends, Swift and SwiftUI for iOS.',
   // Words in [brackets] light up one by one as the line scrolls into view.
-  text: '[Node.js], [Express], [Axum], [Chi] and [GORM] on the server, with [WebSockets] for real time. [PostgreSQL], [MySQL] and [MongoDB] for data. [Docker], [AWS], [Gitea] and [Coolify] to ship. [React], [Next.js], [Tailwind] and [React Native] for screens. Learning native iOS in [Swift] and [SwiftUI].',
+  text: '[Rust], [Axum], [Node.js] and [Express] on the server, with [WebSockets] for real time. [PostgreSQL], [MySQL] and [MongoDB] for data. [Docker], [AWS], [Gitea] and [Coolify] to ship. [React], [Next.js] and [Tailwind] for the web. [Swift] and [SwiftUI] for native iOS. Data structures and algorithms in JavaScript.',
 };
 
 export const awards = [
@@ -162,25 +162,25 @@ export const awards = [
 ];
 
 export const contact = {
-  lede: "I'm looking for an SDE-1 role in backend, mobile or iOS, and I'm open to relocating.",
+  lede: "I'm looking for an SDE-1 role in backend (Rust or TypeScript) or native iOS (Swift), and I'm open to relocating.",
   spoken: "I speak English, Telugu and Hindi, and I'm learning Japanese.",
 };
 
 /** Small screens only: the quick facts under the opening statement. */
 export const facts = [
-  { label: 'Now', text: 'Open to SDE-1 backend, mobile and iOS roles, and to relocating' },
-  { label: 'Before', text: '16 months at Hashira.io, building Go and Rust services' },
+  { label: 'Now', text: 'Open to SDE-1 backend and iOS roles, and to relocating' },
+  { label: 'Before', text: '16 months at Hashira.io, building Rust services' },
   { label: 'Won', text: '3rd place, Polkadot Cloud Hackathon, $1,000' },
   { label: 'Shipped', text: 'Two Android apps on Google Play' },
 ];
 
 /** Small screens only: the stack as short labelled rows. */
 export const stackGroups = [
-  { label: 'Server', items: ['Node.js', 'Express', 'Axum', 'Chi', 'GORM', 'WebSockets'] },
+  { label: 'Server', items: ['Rust', 'Axum', 'Node.js', 'Express', 'WebSockets'] },
   { label: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB'] },
   { label: 'Ship', items: ['Docker', 'AWS', 'Gitea', 'Coolify'] },
-  { label: 'Screens', items: ['React', 'Next.js', 'Tailwind', 'React Native'] },
-  { label: 'Learning', items: ['Swift', 'SwiftUI'] },
+  { label: 'Web', items: ['React', 'Next.js', 'Tailwind'] },
+  { label: 'iOS', items: ['Swift', 'SwiftUI'] },
 ];
 
 /** Small screens only: the contact headline. */
