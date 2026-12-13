@@ -17,9 +17,6 @@ export default function Work() {
   const [active, setActive] = useState(0);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const stick = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLElement>(null);
   const run = useRef(0);
   const seen = useRef(false);
 
@@ -92,62 +89,7 @@ export default function Work() {
     };
   }, [scramble]);
 
-  /* On phones the section pins to the screen and scrolling steps through the projects.
-     Each project gets 40% of a screen of scrolling; the last one is released after a short hold. */
-  const pinned = () => window.matchMedia('(max-width: 700px)').matches;
-  const STICK_TOP = 52;
-  const STEP = 0.4;
-  const HOLD = 0.16;
-  useEffect(() => {
-    const t = track.current;
-    if (!t) return;
-    let queued = false;
-    let setH = '';
-    const n = projects.length;
-    const update = () => {
-      queued = false;
-      if (!pinned()) {
-        if (setH) t.style.height = '';
-        setH = '';
-        return;
-      }
-      const vh = window.innerHeight;
-      const h = `${Math.round((stick.current?.offsetHeight ?? 0) + (n - 1) * STEP * vh + HOLD * vh)}px`;
-      if (h !== setH) {
-        t.style.height = h;
-        setH = h;
-      }
-      const scrolled = STICK_TOP - t.getBoundingClientRect().top;
-      setActive(Math.min(n - 1, Math.max(0, Math.floor(scrolled / (STEP * vh)))));
-      if (bar.current)
-        bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, scrolled / ((n - 1) * STEP * vh))).toFixed(3)})`;
-    };
-    const on = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
-      }
-    };
-    update();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => {
-      window.removeEventListener('scroll', on);
-      window.removeEventListener('resize', on);
-      t.style.height = '';
-    };
-  }, []);
-
   const select = (i: number, focus = false) => {
-    const t = track.current;
-    if (pinned() && t) {
-      const vh = window.innerHeight;
-      const top =
-        t.getBoundingClientRect().top + window.scrollY - STICK_TOP + i * STEP * vh + 0.15 * vh;
-      window.scrollTo({ top, behavior: 'smooth' });
-      if (focus) tabs.current[i]?.focus({ preventScroll: true });
-      return;
-    }
     setActive(i);
     if (focus) tabs.current[i]?.focus();
   };
@@ -172,98 +114,121 @@ export default function Work() {
   return (
     <section className="sec" id="work" ref={section}>
       <h2>Work</h2>
-      <div className="work-track" ref={track} style={{ '--n': projects.length } as CSSProperties}>
-        <div className="work-stick" ref={stick}>
-          <div className="wprog m-only" aria-hidden="true">
-            <i ref={bar} />
-          </div>
-          <div className="work">
-            <div className="wlist" role="tablist" aria-label="Projects" aria-orientation="vertical">
-              {projects.map((p, i) => (
-                <button
-                  key={p.id}
-                  ref={(el) => {
-                    tabs.current[i] = el;
-                  }}
-                  className="wtab"
-                  role="tab"
-                  id={`tab-${p.id}`}
-                  aria-controls={`panel-${p.id}`}
-                  aria-selected={active === i}
-                  tabIndex={active === i ? 0 : -1}
-                  type="button"
-                  onClick={() => select(i)}
-                  onMouseEnter={() => onEnter(i)}
-                  onKeyDown={(e) => onKeyDown(e, i)}
-                >
-                  <span className="wtab-title">{p.title}</span>
-                  <span className="wtab-kind">{p.kind}</span>
-                </button>
-              ))}
-            </div>
+      <div className="work d-only">
+        <div className="wlist" role="tablist" aria-label="Projects" aria-orientation="vertical">
+          {projects.map((p, i) => (
+            <button
+              key={p.id}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              className="wtab"
+              role="tab"
+              id={`tab-${p.id}`}
+              aria-controls={`panel-${p.id}`}
+              aria-selected={active === i}
+              tabIndex={active === i ? 0 : -1}
+              type="button"
+              onClick={() => select(i)}
+              onMouseEnter={() => onEnter(i)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+            >
+              <span className="wtab-title">{p.title}</span>
+              <span className="wtab-kind">{p.kind}</span>
+            </button>
+          ))}
+        </div>
 
-            <div className="wpanels">
-              {projects.map((p, i) => (
-                <article
-                  key={p.id}
-                  className={active === i ? 'wpanel is-on' : 'wpanel'}
-                  role="tabpanel"
-                  id={`panel-${p.id}`}
-                  aria-labelledby={`tab-${p.id}`}
-                  aria-hidden={active !== i}
-                >
-                  {p.lead ? (
-                    <p className="d-lead" style={k(0)}>
-                      {p.lead}
-                    </p>
-                  ) : null}
-                  <p className="d-text" style={k(p.lead ? 1 : 0)}>
-                    {p.text}
-                  </p>
-                  <p className="d-stack" style={k(p.lead ? 2 : 1)}>
-                    {p.stack}
-                  </p>
-                  {p.links.length > 0 ? (
-                    <p className="d-links" style={k(p.lead ? 3 : 2)}>
-                      {p.links.map((l) => (
-                        <a
-                          key={l.href}
-                          className="link"
-                          href={l.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {l.label}
-                        </a>
-                      ))}
-                    </p>
-                  ) : null}
-                  {p.hash ? (
-                    <p
-                      className="d-hash"
-                      aria-hidden="true"
-                      data-lines={p.hash.join('|')}
-                      style={k(p.links.length > 0 ? (p.lead ? 4 : 3) : p.lead ? 3 : 2)}
+        <div className="wpanels">
+          {projects.map((p, i) => (
+            <article
+              key={p.id}
+              className={active === i ? 'wpanel is-on' : 'wpanel'}
+              role="tabpanel"
+              id={`panel-${p.id}`}
+              aria-labelledby={`tab-${p.id}`}
+              aria-hidden={active !== i}
+            >
+              {p.lead ? (
+                <p className="d-lead" style={k(0)}>
+                  {p.lead}
+                </p>
+              ) : null}
+              <p className="d-text" style={k(p.lead ? 1 : 0)}>
+                {p.text}
+              </p>
+              <p className="d-stack" style={k(p.lead ? 2 : 1)}>
+                {p.stack}
+              </p>
+              {p.links.length > 0 ? (
+                <p className="d-links" style={k(p.lead ? 3 : 2)}>
+                  {p.links.map((l) => (
+                    <a
+                      key={l.href}
+                      className="link"
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      {p.hash.map((line, k) => (
-                        <span key={line}>
-                          {k > 0 ? <br /> : null}
-                          {line}
-                        </span>
-                      ))}
-                    </p>
-                  ) : null}
-                  {p.glyph ? (
-                    <p className="d-glyph" aria-hidden="true" style={k(p.links.length > 0 ? 3 : 2)}>
-                      {p.glyph}
-                    </p>
-                  ) : null}
-                </article>
-              ))}
-            </div>
-          </div>
+                      {l.label}
+                    </a>
+                  ))}
+                </p>
+              ) : null}
+              {p.hash ? (
+                <p
+                  className="d-hash"
+                  aria-hidden="true"
+                  data-lines={p.hash.join('|')}
+                  style={k(p.links.length > 0 ? (p.lead ? 4 : 3) : p.lead ? 3 : 2)}
+                >
+                  {p.hash.map((line, k) => (
+                    <span key={line}>
+                      {k > 0 ? <br /> : null}
+                      {line}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
+              {p.glyph ? (
+                <p className="d-glyph" aria-hidden="true" style={k(p.links.length > 0 ? 3 : 2)}>
+                  {p.glyph}
+                </p>
+              ) : null}
+            </article>
+          ))}
         </div>
       </div>
+      {/* Phones: every project in the open, one after another, so nothing hides behind a tap. */}
+      <ul className="wm m-only">
+        {projects.map((p) => (
+          <li className="wm-item" key={p.id}>
+            <div className="wm-head">
+              <h3>
+                {p.title}
+                {p.glyph ? <span aria-hidden="true">{p.glyph}</span> : null}
+              </h3>
+              <p>{p.kind}</p>
+            </div>
+            {p.lead ? <p className="d-lead">{p.lead}</p> : null}
+            <p className="d-text">{p.text}</p>
+            <p className="d-stack">{p.stack}</p>
+            <p className="d-links">
+              {p.links.map((l) => (
+                <a
+                  key={l.href}
+                  className="link"
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

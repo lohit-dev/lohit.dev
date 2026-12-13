@@ -16,11 +16,11 @@ const SMALL = [
   '.mc-head',
   '.mc-art',
   '.mc-rows .fact',
-  '.sec:not(#work) > h2',
+  '.sec > h2',
   '.core',
   '.kicker',
   '.home .facts .fact',
-  '.work-stick',
+  '.wm-item',
 ].join(',');
 const WIDE = [
   '.sec > h2',

@@ -30,7 +30,7 @@ const GROUPS: Array<[string, string, number, number]> = [
   ['.mail-big', 'wp', 100, 0],
   ['.c-row', 'rz', 300, 0],
   ['.spoken', 'rz', 420, 0],
-  ['.wprog', 'rz', 0, 80],
+  ['.wm-item', 'rz', 0, 60],
   ['.foot', 'rz', 0, 0],
 ];
 

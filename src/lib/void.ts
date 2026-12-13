@@ -8,6 +8,8 @@
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (t: number) => t * t * (3 - 2 * t);
 const ramp = (scrolled: number) => clamp(scrolled / 120);
+/** Where the fade begins, as a share of the screen height: [top, bottom]. */
+const edges = () => (window.innerWidth <= 700 ? [0.1, 0.92] : [0.24, 0.76]);
 
 /** Leaving through the top. */
 export function leaving(
@@ -16,7 +18,7 @@ export function leaving(
   scrolled = window.scrollY,
 ): number {
   const ref = Math.min(rect.bottom, rect.top + 200);
-  return ease(clamp((vh * 0.24 - ref) / (vh * 0.36))) * ramp(scrolled);
+  return ease(clamp((vh * edges()[0] - ref) / (vh * 0.36))) * ramp(scrolled);
 }
 
 /** Leaving through the bottom (or not yet arrived from it). */
@@ -26,7 +28,7 @@ export function approaching(
   scrolled = window.scrollY,
 ): number {
   const ref = Math.max(rect.top, rect.bottom - 200);
-  return ease(clamp((ref - vh * 0.76) / (vh * 0.36))) * ramp(scrolled);
+  return ease(clamp((ref - vh * edges()[1]) / (vh * 0.36))) * ramp(scrolled);
 }
 
 export const OUT_DISTANCE = 30;

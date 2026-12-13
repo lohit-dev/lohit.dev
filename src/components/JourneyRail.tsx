@@ -30,7 +30,7 @@ export default function JourneyRail({ feature, earlier }: Props) {
       if (!small.matches) return;
       const r = ol.getBoundingClientRect();
       const last = items[items.length - 1];
-      target = Math.min(last.offsetTop + 110, Math.max(0, window.innerHeight * 0.62 - r.top));
+      target = Math.min(last.offsetTop + 110, Math.max(0, window.innerHeight * 0.86 - r.top));
     };
     const paint = () => {
       raf = 0;
@@ -44,7 +44,7 @@ export default function JourneyRail({ feature, earlier }: Props) {
         const t = Math.min(1, Math.max(0, (cur - y + 24) / 120));
         const rect = el.getBoundingClientRect();
         const h = hole(leaving(rect, window.innerHeight), approaching(rect, window.innerHeight));
-        el.style.opacity = ((0.12 + 0.88 * t) * h.opacity).toFixed(3);
+        el.style.opacity = ((0.35 + 0.65 * t) * h.opacity).toFixed(3);
         el.style.transform = `translateY(${((1 - t) * 16 + h.y).toFixed(1)}px)`;
         el.classList.toggle('past', cur >= y);
       });
