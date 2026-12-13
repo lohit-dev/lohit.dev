@@ -14,11 +14,11 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/dinavahi-lohit-sai-192a382b1/',
   motto: 'Error 404: Perfection Not Found.',
   description:
-    'Dinavahi Lohith Sai is a software developer in Vijayawada building backends in Rust and TypeScript and native iOS apps in Swift and SwiftUI, looking for an SDE-1 role.',
+    'Dinavahi Lohith Sai is a software developer in Vijayawada building backends in Go, Rust and TypeScript, and mobile apps, looking for an SDE-1 role.',
 };
 
 export const hero = {
-  lead: 'Software developer building fast, reliable backends in Rust and TypeScript, and native iOS apps in Swift and SwiftUI.',
+  lead: 'I build backend services in Go, Rust and TypeScript, and mobile apps you can install today.',
   tail: 'Looking for an SDE-1 role.',
 };
 
@@ -44,8 +44,8 @@ export const projects: Project[] = [
     title: 'TravelID 2.0',
     kind: 'Backend',
     lead: '3rd place, Polkadot Cloud Hackathon, $1,000',
-    text: 'Prove a document is authentic without exposing it. Files are hashed with SHA-256 and only the hash goes on-chain through Polkadot. I led the Rust backend and co-built the React frontend.',
-    stack: 'Rust, Axum, Subxt, SQLx, PostgreSQL, React',
+    text: 'Proves a document is genuine without exposing it: only its SHA-256 hash goes on-chain. I led the Rust backend and co-built the React frontend.',
+    stack: 'Rust, Subxt, PostgreSQL, React',
     links: [
       {
         label: 'Devpost',
@@ -59,15 +59,15 @@ export const projects: Project[] = [
     id: 'thorchain',
     title: 'THORChain API',
     kind: 'Backend',
-    text: "An hourly indexer and REST API for THORChain pool, earnings and swap history. It stays inside the Midgard API's rate limits and serves filtered, paginated data with Swagger docs.",
-    stack: 'Rust, Axum, Tokio, SQLx, MySQL',
+    text: 'Collects THORChain pool, earnings and swap history every hour, within rate limits, and serves it through a documented REST API with filters and pagination.',
+    stack: 'Rust, Tokio, MySQL, Swagger',
     links: [{ label: 'GitHub', href: 'https://github.com/lohit-dev/catalog-crypto-api' }],
   },
   {
     id: 'daichi',
     title: 'Daichi',
     kind: 'Mobile',
-    text: 'A free, open-source anime app with search, a built-in video player, watch history and a library. It reads from AniList and falls back to Kitsu during outages.',
+    text: 'A free, open-source anime app. Search, watch and pick up where you left off. If AniList goes down, it switches to Kitsu.',
     stack: 'React Native, Expo, TypeScript, GraphQL, Zustand',
     links: [{ label: 'GitHub', href: 'https://github.com/lohit-dev/Daichi' }],
     glyph: '大智',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     id: 'poketto',
     title: 'Poketto',
     kind: 'Android',
-    text: 'A privacy-focused expense tracker that works fully offline, with quick entry, categories and insights. An optional one-time Pro unlock adds exports and recurring expenses.',
+    text: 'An expense tracker that needs no internet. Add a spend in seconds and see where your money goes. A one-time Pro unlock adds exports and recurring expenses.',
     stack: 'Android, on Google Play',
     links: [
       {
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     id: 'flow-notes',
     title: 'Flow Notes',
     kind: 'Android',
-    text: 'An offline notes app with pinned notes, instant search with highlighted matches and folders. Designed in Material 3 Expressive with Material You colors.',
+    text: 'A notes app that works offline, with folders, pinned notes and search that highlights what it finds. Its colors follow your phone.',
     stack: 'Android, on Google Play',
     links: [
       {
@@ -106,7 +106,7 @@ export const experience = {
     duration: '16 months',
     company: 'Hashira.io',
     role: 'Software Development Intern, Hyderabad',
-    text: 'Built Rust services, and some in Go, for Garden.Finance, a cross-chain trading protocol: watcher services, real-time data pipelines and Spark and Lightning integrations. Also built Garden Analyzer, an MCP analytics bot, and a TypeScript arbitrage bot.',
+    text: 'Built Go and Rust services that follow trades across chains for Garden.Finance. Overhauled Merry, a Go CLI that starts a multi-chain test setup with Docker. Also built an analytics bot for protocol metrics and a TypeScript arbitrage bot.',
   },
   earlier: [
     {
@@ -119,7 +119,7 @@ export const experience = {
       when: 'Feb – Mar 2024',
       company: 'Navodita Infotech',
       role: 'Backend Developer Intern',
-      note: 'Built a real-time chat app with Node.js and Socket.io.',
+      note: 'Built a real-time chat app with Node.js and Express.',
     },
     {
       when: 'May – Aug 2022',
@@ -131,9 +131,9 @@ export const experience = {
 };
 
 export const stack = {
-  core: 'Rust and TypeScript for backends, Swift and SwiftUI for iOS.',
+  core: 'Go, Rust and TypeScript for backends, React Native for mobile.',
   // Words in [brackets] light up one by one as the line scrolls into view.
-  text: '[Rust], [Axum], [Node.js] and [Express] on the server, with [WebSockets] for real time. [PostgreSQL], [MySQL] and [MongoDB] for data. [Docker], [AWS], [Gitea] and [Coolify] to ship. [React], [Next.js] and [Tailwind] for the web. [Swift] and [SwiftUI] for native iOS. Data structures and algorithms in JavaScript.',
+  text: '[Go], [Rust], [Node.js] and [Express] on the server, with [WebSockets] for real time. [PostgreSQL], [MySQL] and [MongoDB] for data. [Docker], [AWS] and [Gitea] to ship. [React], [Next.js] and [Tailwind] for the web. [React Native] for mobile, and now learning [Swift].',
 };
 
 export const awards = [
@@ -162,25 +162,25 @@ export const awards = [
 ];
 
 export const contact = {
-  lede: "I'm looking for an SDE-1 role in backend (Rust or TypeScript) or native iOS (Swift), and I'm open to relocating.",
+  lede: "I'm looking for an SDE-1 backend role in Go, Rust or TypeScript, and I'm open to relocating.",
   spoken: "I speak English, Telugu and Hindi, and I'm learning Japanese.",
 };
 
 /** Small screens only: the quick facts under the opening statement. */
 export const facts = [
-  { label: 'Now', text: 'Open to SDE-1 backend and iOS roles, and to relocating' },
-  { label: 'Before', text: '16 months at Hashira.io, building Rust services' },
+  { label: 'Now', text: 'Open to SDE-1 backend roles, and to relocating' },
+  { label: 'Before', text: '16 months at Hashira.io, building Go and Rust services' },
   { label: 'Won', text: '3rd place, Polkadot Cloud Hackathon, $1,000' },
   { label: 'Shipped', text: 'Two Android apps on Google Play' },
 ];
 
 /** Small screens only: the stack as short labelled rows. */
 export const stackGroups = [
-  { label: 'Server', items: ['Rust', 'Axum', 'Node.js', 'Express', 'WebSockets'] },
+  { label: 'Server', items: ['Go', 'Rust', 'Node.js', 'Express', 'WebSockets'] },
   { label: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB'] },
-  { label: 'Ship', items: ['Docker', 'AWS', 'Gitea', 'Coolify'] },
+  { label: 'Ship', items: ['Docker', 'AWS', 'Gitea'] },
   { label: 'Web', items: ['React', 'Next.js', 'Tailwind'] },
-  { label: 'iOS', items: ['Swift', 'SwiftUI'] },
+  { label: 'Mobile', items: ['React Native', 'Expo', 'Swift (learning)'] },
 ];
 
 /** Small screens only: the contact headline. */
