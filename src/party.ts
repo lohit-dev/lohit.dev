@@ -1,36 +1,18 @@
 import confetti from 'canvas-confetti';
-import { celebrate } from './sound';
 
-// Holiday pieces in the last weeks of the year, party pieces the rest of the time.
-const today = new Date();
-const festive = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
-const SIZE = 4.8;
-let pieces: confetti.Shape[] | undefined;
+const colors = ['#8fb8a8', '#d9b26f', '#c98484', '#9db4d8', '#b69ad1'];
+const shared = { colors, disableForReducedMotion: true, zIndex: 200 };
 
-function shapes() {
-  if (pieces) return pieces;
-  try {
-    const emoji = festive ? ['🎅', '🔔', '🎁', '⭐', '❄️', '🦌', '🎄'] : ['🎉', '⭐', '🏀', '🎈', '🎁', '✨'];
-    pieces = emoji.map((text) => confetti.shapeFromText({ text, scalar: SIZE }));
-  } catch {
-    pieces = ['square', 'circle', 'star'];
-  }
-  return pieces;
-}
-
-// A burst from wherever the good thing happened, then a shower over the whole screen.
+// Paper confetti from wherever the good thing happened. A big one also fires from both corners and drizzles from the top.
 export function party(x: number, y: number, big = false) {
-  celebrate();
-  const shared = { disableForReducedMotion: true, zIndex: 200 };
-  const streamer = confetti.shapeFromPath({ path: 'M0 0h1v12h-1z' });
-  confetti({ ...shared, shapes: shapes(), scalar: SIZE, particleCount: big ? 28 : 16, spread: 100, startVelocity: 34, origin: { x: x / innerWidth, y: y / innerHeight } });
-  for (let wave = 0; wave < (big ? 6 : 4); wave++) {
+  confetti({ ...shared, particleCount: big ? 80 : 45, spread: big ? 100 : 60, startVelocity: big ? 40 : 30, origin: { x: x / innerWidth, y: y / innerHeight } });
+  if (!big) return;
+  for (const [wave, delay] of [0, 260].entries()) {
     setTimeout(() => {
-      for (let column = 0; column < 6; column++) {
-        const rain = { ...shared, angle: 270, spread: 60, startVelocity: 14, gravity: 0.75, ticks: 420, origin: { x: (column + Math.random()) / 6, y: -0.08 } };
-        confetti({ ...rain, shapes: shapes(), scalar: SIZE, particleCount: 2, drift: Math.random() - 0.5 });
-        confetti({ ...rain, shapes: [streamer], colors: ['#d9b26f', '#8fb8a8'], scalar: 1.6, particleCount: 1 });
-      }
-    }, wave * 170);
+      for (const side of [0, 1]) confetti({ ...shared, particleCount: 60 - wave * 20, angle: side ? 118 : 62, spread: 62, startVelocity: 62 - wave * 10, scalar: 1.1, origin: { x: side, y: 0.95 } });
+    }, delay);
+  }
+  for (let i = 0; i < 24; i++) {
+    setTimeout(() => confetti({ ...shared, particleCount: 3, angle: 270, spread: 50, startVelocity: 12, gravity: 0.7, ticks: 320, drift: Math.random() - 0.5, scalar: 0.7 + Math.random() * 0.6, origin: { x: Math.random(), y: -0.05 } }), 300 + i * 45);
   }
 }

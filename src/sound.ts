@@ -39,35 +39,6 @@ export function play(part: 'press' | 'release' | 'click') {
   if (part !== 'press') contact(4600 * vary, 2100 * vary, 0.3, part === 'click' ? 0.07 : 0);
 }
 
-// One bell: a soft strike with a single faint overtone that dies away first.
-function bell(pitch: number, start: number, volume: number) {
-  const t = ctx!.currentTime + start;
-  for (const [ratio, level, ring] of [[1, 1, 0.9], [2.76, 0.18, 0.25]]) {
-    const osc = ctx!.createOscillator(), gain = ctx!.createGain();
-    osc.frequency.value = pitch * ratio;
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(volume * level, t + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + ring);
-    osc.connect(gain).connect(out);
-    osc.start(t); osc.stop(t + ring);
-  }
-}
-
-// For good news: a round little pop, then three bells going up.
-export function celebrate() {
-  if (muted() || !window.AudioContext) return;
-  if (!ctx) setup();
-  void ctx!.resume();
-  const t = ctx!.currentTime, pop = ctx!.createOscillator(), gain = ctx!.createGain();
-  pop.frequency.setValueAtTime(420, t);
-  pop.frequency.exponentialRampToValueAtTime(130, t + 0.09);
-  gain.gain.setValueAtTime(0.25, t);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
-  pop.connect(gain).connect(out);
-  pop.start(t); pop.stop(t + 0.12);
-  [1047, 1319, 1568].forEach((pitch, i) => bell(pitch, 0.07 + i * 0.09, 0.09));
-}
-
 // The ball hitting something: lower for the floor, brighter for the rim, louder the harder it lands.
 let lastThud = 0;
 export function thud(pitch: number, force: number) {
