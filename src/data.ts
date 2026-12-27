@@ -84,3 +84,8 @@ export const stack = ['Go', 'Rust', 'TypeScript', 'JavaScript', 'SQL', 'MCP', 'S
 export const mainStack = ['Go', 'Rust', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Docker', 'Docker Compose', 'REST APIs', 'Redis'];
 
 export const play = (id: string) => 'https://play.google.com/store/apps/details?id=' + id;
+
+// Issues filed elsewhere that have no pull request yet. The title and state are refreshed from GitHub when the page loads.
+export const issues: { repo: string; name: string; id: number; title: string }[] = [
+  { repo: 'zed-industries/zed', name: 'Zed', id: 68558, title: 'Support per-component border tokens in theme_overrides (e.g., panel.border, pane.border, title_bar.border, status_bar.border)' },
+];

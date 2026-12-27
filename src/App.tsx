@@ -1,7 +1,8 @@
 import Intro from './components/Intro';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { education, profile, pulls, pullUrl, issueUrl } from './data';
+import { education, profile, pulls, pullUrl, issueUrl, issues } from './data';
+import Issue from './components/Issue';
 import Highlights from './components/Highlights';
 import Experience from './components/Experience';
 import Avatar from './components/Avatar';
@@ -39,8 +40,8 @@ export function Contact() {
 export default function App() {
   const merged = pulls.filter((p) => p.status === 'Merged').length;
   useEffect(revealOnScroll, []);
-  const [all, setAll] = useState(false);
-  const shown = all ? pulls : pulls.slice(0, 3);
+  const [count, setCount] = useState(3);
+  const total = pulls.length + issues.length;
   return (
     <>
       <Intro />
@@ -68,10 +69,10 @@ export default function App() {
         <section id="open-source">
           <h2>Open source</h2>
           <Contributions />
-          <p className="muted">My open source work goes into <Out href="https://github.com/driceroland/Search">Search browser</Out>, a macOS browser I think is really good.</p>
+          <p className="muted">Most of my open source work goes into <Out href="https://github.com/driceroland/Search">Search browser</Out>, a macOS browser I think is really good.</p>
 
           <ul className="rows pulls">
-            {shown.map((p) => (
+            {pulls.slice(0, count).map((p) => (
               <li key={p.id}>
                 <div>
                   <Out className="title" href={pullUrl(p.id)}>{p.title}</Out>
@@ -80,10 +81,11 @@ export default function App() {
                 <em>{p.status}</em>
               </li>
             ))}
+            {issues.slice(0, Math.max(0, count - pulls.length)).map((i) => <Issue key={i.repo + i.id} {...i} />)}
           </ul>
-          {merged === pulls.length && <Note shape="upturn" className="merged" say="every one got in" />}
-          {pulls.length > 3 && (
-            <button className="button more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Show less' : 'Show ' + (pulls.length - 3) + ' more'}</button>
+          {count === pulls.length && merged === pulls.length && <Note shape="upturn" className="merged" say="every one got in" />}
+          {total > 3 && (
+            <button className="button more" aria-expanded={count > 3} onClick={() => setCount(count < total ? count + 3 : 3)}>{count < total ? 'See more' : 'Show less'}</button>
           )}
         </section>
 
