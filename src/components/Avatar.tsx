@@ -137,9 +137,10 @@ export default function Avatar() {
       </AnimatePresence>
       {aim && speed && createPortal(
         <svg className="aim" aria-hidden="true">
-          {Array.from({ length: 12 }, (_, i) => {
-            const t = (i + 1) * 0.045;
-            return <circle key={i} cx={aim.ball.x + speed.x * t} cy={aim.ball.y + speed.y * t + (GRAVITY * t * t) / 2} r={4 - i * 0.22} />;
+          {/* Only the start of the throw, and less of it with each basket in a row. */}
+          {Array.from({ length: Math.max(3, 6 - streak.current) }, (_, i) => {
+            const t = (i + 1) * 0.033;
+            return <circle key={i} cx={aim.ball.x + speed.x * t} cy={aim.ball.y + speed.y * t + (GRAVITY * t * t) / 2} r={4 - i * 0.4} opacity={1 - i * 0.13} />;
           })}
         </svg>, document.body)}
       <motion.button
