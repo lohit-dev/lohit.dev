@@ -2,9 +2,10 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react
 import { animate, useMotionValue } from 'motion/react';
 import { mainStack, stack } from '../data';
 import { funnel } from '../rows';
+import { extraCells, heartCells } from '../heart';
 import { codes, squares } from '../monogram';
 import { Ink } from './Note';
-import { thud } from '../sound';
+import { buzz, thud } from '../sound';
 
 const tools = [...mainStack.filter((s) => stack.includes(s)), ...stack.filter((s) => !mainStack.includes(s))];
 
@@ -14,7 +15,8 @@ export default function StackBox() {
   const box = useRef<HTMLUListElement>(null);
   const [breaks, setBreaks] = useState<number[]>([]);
   const [shape, setShape] = useState<string | null>(null);
-  const show = useRef<(name: string) => void>(() => {});
+  const found = shape === 'heart';
+  const show = useRef<(node: HTMLElement) => void>(() => {});
   const writing = useMotionValue(0);
 
   // Lay the chips out in a funnel, and again whenever the tray changes width.
@@ -37,49 +39,63 @@ export default function StackBox() {
   }, []);
 
   useEffect(() => {
-    if (shape !== 'heart') { writing.set(0); return; }
-    const run = animate(writing, 1, { delay: 0.5, duration: 1.4, ease: 'linear' });
+    if (!found) { writing.set(0); return; }
+    const run = animate(writing, 1, { delay: 0.6, duration: 1.3, ease: 'linear' });
     return () => run.stop();
-  }, [shape, writing]);
+  }, [found, writing]);
 
   useEffect(() => {
     const el = box.current!;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const chips = [...el.querySelectorAll<HTMLElement>('li.chip')].map((node) => ({ node, x: 0, y: 0, vx: 0, vy: 0 }));
+    const extras = [...el.querySelectorAll<HTMLElement>('li.extra')];
     let pointer: { x: number; y: number } | null = null, held: (typeof chips)[number] | null = null;
     let grab = { x: 0, y: 0 }, raf = 0, aimed: (typeof chips)[number] | null = null;
-    // Tap a tool and the chips spell its initials. Throw three and they make the hidden heart.
-    let throws = 0, form: string | null = null, settling = false, over = 0, from = { x: 0, y: 0 };
-    let places: { x: number; y: number }[] = [];
+    // Tap a tool and the chips spell its initials, leaving it coloured. Colour them all and they make the hidden heart.
+    let form: string | null = null, places: { x: number; y: number }[] = [], settling = false, over = 0, landed = 0, from = { x: 0, y: 0 };
+
+    // Where the i-th chip stands in the current shape, in the middle of the tray.
+    function spot(cell: { x: number; y: number }) {
+      const size = Math.min(36, (el.clientWidth - 24) / 7);
+      return { x: el.clientWidth / 2 + cell.x * size, y: el.clientHeight / 2 - 24 + cell.y * size };
+    }
+    // Letters with fewer squares than there are chips stack the extras behind the last one.
+    const place = (i: number) => spot(form === 'heart' ? heartCells[i] : places[Math.min(i, places.length - 1)]);
+    const complete = () => chips.every((c) => c.node.matches('.key, .lit'));
     function gather(next: string | null) {
       clearTimeout(over);
+      if (form === 'heart') chips.forEach((c) => c.node.classList.remove('lit'));
       form = next;
       const word = next !== null && next !== 'heart';
+      places = word ? squares(codes[next]) : [];
+      chips.forEach((c, i) => c.node.classList.toggle('spare', word && i >= places.length));
+      // The heart has two more squares than there are tools, so two blank ones fill the gaps.
+      extras.forEach((node, i) => { const to = spot(extraCells[i]); node.style.left = to.x + 'px'; node.style.top = to.y + 'px'; });
       el.classList.toggle('heart', next === 'heart');
       el.classList.toggle('word', word);
-      places = word ? squares(codes[next]) : [];
-      // Letters with fewer squares than there are chips hide the extras behind the last one.
-      chips.forEach((c, i) => c.node.classList.toggle('spare', places.length > 0 && i >= places.length));
       setShape(next);
+      if (next === 'heart') buzz([30, 60, 30, 60, 60]);
+      // Without motion the chips are simply put in place, then put back.
+      if (still) chips.forEach((c, i) => {
+        const to = next ? place(i) : null;
+        c.node.style.transform = to ? `translate(${to.x - c.node.offsetWidth / 2 - c.node.offsetLeft}px,${to.y - c.node.offsetHeight / 2 - c.node.offsetTop}px)` : '';
+      });
       // On the way home chips pass through each other, or they would jam in the wrong places.
       if (next === null) settling = true;
-      else over = window.setTimeout(() => gather(null), 5000);
+      else over = window.setTimeout(done, next === 'heart' ? 6000 : 2600);
       wake();
     }
-    show.current = (name) => gather(name);
-    // Where a chip stands in the current shape: a letter square, or a point on a heart curve.
-    function spot(i: number) {
-      if (places.length) {
-        const p = places[Math.min(i, places.length - 1)], cell = Math.min(36, (el.clientWidth - 24) / 7);
-        return { x: el.clientWidth / 2 + p.x * cell, y: el.clientHeight / 2 - 24 + p.y * cell };
-      }
-      const t = (i / chips.length) * Math.PI * 2;
-      const size = Math.min(el.clientWidth / 40, el.clientHeight / 36);
-      return {
-        x: el.clientWidth / 2 + 16 * Math.sin(t) ** 3 * size,
-        y: el.clientHeight / 2 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * size - size * 2,
-      };
+    // What follows a shape: the heart, if that last tap coloured everything, and otherwise home.
+    function done() {
+      gather(form !== 'heart' && complete() ? 'heart' : null);
     }
+    function light(node: HTMLElement) {
+      if (form) return;
+      buzz(10);
+      if (!node.classList.contains('key')) node.classList.add('lit');
+      gather(node.textContent!);
+    }
+    show.current = light;
     const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 
     // The chip whose place is under the pointer. It goes by where the chip belongs, not where it is now,
@@ -101,7 +117,7 @@ export default function StackBox() {
       for (const [i, c] of chips.entries()) {
         const hx = c.node.offsetLeft, hy = c.node.offsetTop, w = c.node.offsetWidth, h = c.node.offsetHeight;
         if (form) {
-          const to = spot(i);
+          const to = place(i);
           c.vx = (c.vx + (to.x - w / 2 - hx - c.x) * 0.028) * 0.82;
           c.vy = (c.vy + (to.y - h / 2 - hy - c.y) * 0.028) * 0.82;
           c.x += c.vx; c.y += c.vy;
@@ -150,11 +166,11 @@ export default function StackBox() {
       // Sleep once everything is home.
       raf = moving || pointer || form ? requestAnimationFrame(step) : 0;
     }
-    const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
+    const wake = () => { if (!raf && !still) raf = requestAnimationFrame(step); };
 
     const down = (e: PointerEvent) => {
       pointer = at(e);
-      if (form) { gather(null); return; }
+      if (form) { done(); return; }
       from = pointer;
       held = under() ?? chips.find((c) => c.node === e.target) ?? null;
       if (held) {
@@ -169,15 +185,26 @@ export default function StackBox() {
       held = null;
       if (e.pointerType !== 'mouse') pointer = null;
       if (chip) {
-        const moved = Math.hypot(at(e).x - from.x, at(e).y - from.y);
-        if (moved > 45) {
+        if (Math.hypot(at(e).x - from.x, at(e).y - from.y) > 45) {
           thud(300, 700);
-          if (++throws === 3) { throws = 0; gather('heart'); }
-        } else if (moved < 6 && e.type === 'pointerup') gather(chip.node.textContent!);
+          // Once a throw has played out, let everything slide home through each other so nothing stays wedged.
+          clearTimeout(landed);
+          landed = window.setTimeout(() => { settling = true; wake(); }, 900);
+        }
+        else if (e.type === 'pointerup') light(chip.node);
       }
       wake();
     };
     const leave = () => { if (!held) pointer = null; wake(); };
+    if (still) {
+      const click = (e: MouseEvent) => {
+        if (form) return done();
+        const node = (e.target as HTMLElement).closest<HTMLElement>('li.chip');
+        if (node) light(node);
+      };
+      el.addEventListener('click', click);
+      return () => { clearTimeout(over); el.removeEventListener('click', click); };
+    }
     el.addEventListener('pointerdown', down);
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerup', up);
@@ -186,6 +213,7 @@ export default function StackBox() {
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(over);
+      clearTimeout(landed);
       el.removeEventListener('pointerdown', down);
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerup', up);
@@ -202,13 +230,14 @@ export default function StackBox() {
             <li
               className={mainStack.includes(s) ? 'chip key' : 'chip'} style={{ '--n': i } as CSSProperties}
               role="button" tabIndex={0} data-code={codes[s]}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show.current(s); } }}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show.current(e.currentTarget); } }}
             >{s}</li>
           </Fragment>
         ))}
+        {extraCells.map((_, i) => <li key={'extra' + i} className="extra" aria-hidden="true" />)}
       </ul>
-      {shape === 'heart' && <div className="found" aria-hidden="true"><Ink phrase="you found it" progress={writing} size={30} /></div>}
-      <p className="named" aria-live="polite">{shape && shape !== 'heart' ? shape : ''}</p>
+      {found && <div className="found" aria-hidden="true"><Ink phrase="you found me" progress={writing} size={30} /></div>}
+      <p className="named" aria-live="polite">{shape && !found ? shape : ''}</p>
     </div>
   );
 }

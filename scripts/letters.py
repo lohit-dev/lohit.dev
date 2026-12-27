@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-PHRASES = ['tap me, or pull me back', 'go on, throw one', 'every one got in', 'tap or flick a screen', 'say hi', 'thanks for reading', 'shoot!', 'nice one!', 'you found it', 'come on in']
+PHRASES = ['tap me, or pull me back', 'go on, throw one', 'every one got in', 'tap or flick a screen', 'say hi', 'thanks for reading', 'shoot!', 'nice one!', 'you found me', 'come on in']
 root = Path(__file__).resolve().parent.parent
 font = TTFont(root / 'node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2')
 glyphs, cmap = font.getGlyphSet(), font.getBestCmap()

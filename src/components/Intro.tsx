@@ -20,7 +20,7 @@ export default function Intro() {
   useEffect(() => {
     if (!introPlays) return;
     let wait = 0;
-    const run = animate(progress, 1, { delay: 0.3, duration: 2.1, ease: 'easeInOut', onComplete: () => { wait = window.setTimeout(leave, 450); } });
+    const run = animate(progress, 1, { delay: 0.15, duration: 1.1, ease: 'easeInOut', onComplete: () => { wait = window.setTimeout(leave, 200); } });
     addEventListener('keydown', leave);
     addEventListener('wheel', leave, { passive: true });
     return () => {
@@ -33,7 +33,7 @@ export default function Intro() {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="intro" aria-hidden="true" onClick={leave} exit={{ y: '-100%' }} transition={{ type: 'tween', duration: 0.75, ease: [0.76, 0, 0.24, 1] }}>
+        <motion.div className="intro" aria-hidden="true" onClick={leave} exit={{ y: '-100%' }} transition={{ type: 'tween', duration: 0.5, ease: [0.76, 0, 0.24, 1] }}>
           <div>
             <Ink phrase="come on in" progress={words} size={100} />
             <svg viewBox="0 0 200 24" preserveAspectRatio="none">

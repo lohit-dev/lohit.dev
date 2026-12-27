@@ -39,9 +39,15 @@ export function play(part: 'press' | 'release' | 'click') {
   if (part !== 'press') contact(4600 * vary, 2100 * vary, 0.3, part === 'click' ? 0.07 : 0);
 }
 
+// A tap you can feel, on phones that let a page vibrate. Elsewhere this does nothing.
+export function buzz(pattern: number | number[]) {
+  if (matchMedia('(pointer: coarse)').matches) navigator.vibrate?.(pattern);
+}
+
 // The ball hitting something: lower for the floor, brighter for the rim, louder the harder it lands.
 let lastThud = 0;
 export function thud(pitch: number, force: number) {
+  buzz(Math.round(Math.min(25, 6 + force / 100)));
   if (muted() || !ctx || ctx.state !== 'running' || ctx.currentTime - lastThud < 0.06) return;
   lastThud = ctx.currentTime;
   const t = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
@@ -56,6 +62,12 @@ export function thud(pitch: number, force: number) {
 // Every click anywhere makes the sound, not only the ones that land on a control.
 export function listenForClicks() {
   let pressed = false;
+  // A phone only lets audio start from a finished touch, and a throw is a drag that never becomes a click.
+  addEventListener('touchend', () => {
+    if (muted() || !window.AudioContext) return;
+    if (!ctx) setup();
+    void ctx!.resume();
+  }, true);
   addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { pressed = true; play('press'); } }, true);
   addEventListener('pointerup', () => { if (pressed) play('release'); pressed = false; }, true);
   addEventListener('pointercancel', () => { pressed = false; }, true);

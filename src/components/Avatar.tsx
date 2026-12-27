@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { animate, AnimatePresence, motion, useMotionValue, useSpring, useTransform, useVelocity } from 'motion/react';
 import front from '../assets/avatar-front.webp';
 import back from '../assets/avatar-back.webp';
-import { thud } from '../sound';
+import { buzz, thud } from '../sound';
 import { party } from '../party';
 import { GRAVITY, STEP, step, type Ball, type Court, type Hit } from '../hoop';
 
@@ -76,6 +76,7 @@ export default function Avatar() {
     function hear([kind, force]: [Hit, number]) {
       if (kind === 'basket') {
         scored = true;
+        buzz([25, 40, 45]);
         streak.current += 1;
         setSwish((n) => n + 1);
         setCall(streak.current > 1 ? streak.current + ' in a row!' : banked ? 'off the glass!' : clean ? 'swish!' : 'it dropped!');
