@@ -6,25 +6,25 @@ import { Out } from '../App';
 import poketto from '../assets/poketto.webp';
 import flow from '../assets/flownotes.svg';
 import snake from '../assets/snake.webp';
-import daichiShot from '../assets/shot-ov.webp';
-import addShot from '../assets/shot-add.webp';
-import budgetShot from '../assets/shot-bud.webp';
 
 const apps = [
   { name: 'Poketto', line: 'An expense tracker that needs no internet.', icon: poketto, id: 'com.king_grey.pokit' },
-  { name: 'Flow Notes', line: 'Offline notes with folders, pins and search. 52 monthly active devices.', icon: flow, id: 'com.king_grey.notes_app' },
+  { name: 'Flow Notes', line: 'Offline notes with folders, pins and search. Peaked at 60 monthly active users.', icon: flow, id: 'com.king_grey.notes_app' },
   { name: 'Retro-Snake', line: 'The classic snake game.', icon: snake, id: 'com.king_grey.retro_snake' },
 ];
-const shots = [
-  { src: daichiShot, alt: 'Poketto overview screen with sample data' },
-  { src: addShot, alt: 'Poketto add expense screen with sample data' },
-  { src: budgetShot, alt: 'Poketto budgets screen with sample data' },
+// Every screen comes in each colour, light and dark: {app}-{mode}-{colour}-{number}.webp
+const files = import.meta.glob('../assets/screens/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+// Each app keeps its own colour schemes. The dots are each scheme's main colour.
+const galleries = [
+  {
+    name: 'Flow Notes', key: 'flow', screens: ['notes list', 'editor', 'folders', 'search', 'selection', 'settings'],
+    colours: [['Violet', '#4a44c6'], ['Sapphire', '#2e579e'], ['Meadow', '#3f8d59'], ['Sunset', '#af521d'], ['Orchid', '#8d3f86'], ['Monochrome', '#6b6b6b']],
+  },
+  {
+    name: 'Poketto', key: 'poketto', screens: ['overview', 'add expense', 'budgets', 'insights', 'category', 'settings'],
+    colours: [['Sapphire', '#2051d9'], ['Meadow', '#498362'], ['Sunset', '#9d5a2f'], ['Orchid', '#82487d'], ['Crimson', '#8d3f46'], ['Ocean', '#387694']],
+  },
 ];
-
-// Screenshots dropped into src/assets/flownotes add a Flow Notes tab above the screens.
-const flowShots = Object.values(import.meta.glob('../assets/flownotes/*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>)
-  .map((src, i) => ({ src, alt: 'Flow Notes ' + ['notes list', 'editor', 'folders', 'search', 'selection', 'settings'][i] + ' screen' }));
-const galleries = [...(flowShots.length ? [{ name: 'Flow Notes', shots: flowShots }] : []), { name: 'Poketto', shots }];
 
 // A fanned stack of screens. Tap or flick the front one to send it to the back.
 function Deck({ shots }: { shots: { src: string; alt: string }[] }) {
@@ -38,10 +38,10 @@ function Deck({ shots }: { shots: { src: string; alt: string }[] }) {
         const hidden = depth > 1 && side === 0;
         return (
           <motion.img
-            key={shot.src} src={shot.src} alt={shot.alt} draggable={false}
+            key={i} src={shot.src} alt={shot.alt} draggable={false}
             drag={depth === 0 ? 'x' : false} dragSnapToOrigin dragElastic={0.7} dragConstraints={{ left: 0, right: 0 }}
             onDragEnd={(_, info) => Math.abs(info.offset.x) > 60 && next()}
-            tabIndex={-1} animate={{ x: side * (innerWidth < 560 ? 66 : 92), y: depth ? 18 : 0, opacity: hidden ? 0 : 1, rotate: side * 7, scale: depth ? 0.86 : 1 }}
+            tabIndex={-1} animate={{ x: side * (innerWidth < 640 ? 66 : 122), y: depth ? 18 : 0, opacity: hidden ? 0 : 1, rotate: side * 7, scale: depth ? 0.86 : 1 }}
             style={{ zIndex: hidden ? 0 : depth === 0 ? 3 : 2, pointerEvents: hidden ? 'none' : 'auto' }} aria-hidden={depth !== 0} onTap={depth === 0 ? next : () => setFront(i)}
           />
         );
@@ -53,18 +53,38 @@ function Deck({ shots }: { shots: { src: string; alt: string }[] }) {
 
 export default function Apps() {
   const [tab, setTab] = useState(0);
+  // Each app remembers the scheme picked for it.
+  const [picked, setPicked] = useState([0, 0]);
+  const [dark, setDark] = useState(false);
+  const app = galleries[tab];
+  const colour = app.colours[picked[tab]][0].toLowerCase();
+  const setColour = (index: number) => setPicked((p) => p.map((v, i) => (i === tab ? index : v)));
+  const shots = app.screens.map((screen, i) => ({
+    src: files[`../assets/screens/${app.key}-${dark ? 'dark' : 'light'}-${colour}-${i + 1}.webp`],
+    alt: `${app.name} ${screen} screen with sample data`,
+  }));
   return (
     <section id="apps">
       <h2>Apps on the Play Store</h2>
-      {galleries.length > 1 && (
-        <div className="tabs">
-          {galleries.map((g, i) => (
-            <button key={g.name} aria-pressed={tab === i} onClick={() => setTab(i)}>{tab === i && <motion.i layoutId="app-tab" />}<span>{g.name}</span></button>
-          ))}
+      <div className="tabs">
+        {galleries.map((g, i) => (
+          <button key={g.name} aria-pressed={tab === i} onClick={() => setTab(i)}>{tab === i && <motion.i layoutId="app-tab" />}<span>{g.name}</span></button>
+        ))}
+      </div>
+      <div className="showcase">
+        <Deck key={tab} shots={shots} />
+        <div className="swatches">
+          <button className="mode" onClick={() => setDark((d) => !d)} aria-label={dark ? 'Show light screens' : 'Show dark screens'} title={dark ? 'Light' : 'Dark'}>
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+              {dark ? <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /> : <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" />}
+            </svg>
+          </button>
+          <span role="group" aria-label="Screen colour">
+            {app.colours.map(([name, dot], i) => <button key={name} style={{ color: dot }} aria-label={name} title={name} aria-pressed={picked[tab] === i} onClick={() => setColour(i)} />)}
+          </span>
         </div>
-      )}
-      <Deck key={tab} shots={galleries[tab].shots} />
-      <p className="sr">{galleries[tab].name}. Tap or flick a screen.</p>
+      </div>
+      <p className="sr">{app.name}. Tap or flick a screen.</p>
       <Note shape="loop" className="flick" say="tap or flick a screen" />
       <ul className="rows apps">
         {apps.map((app) => (
