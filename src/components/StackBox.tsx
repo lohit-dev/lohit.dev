@@ -8,7 +8,8 @@ import { thud } from '../sound';
 
 const tools = [...mainStack.filter((s) => stack.includes(s)), ...stack.filter((s) => !mainStack.includes(s))];
 
-// Every tool hangs on a spring at its own place: the pointer shoves it aside, it can be thrown, and chips knock into each other.
+// Every tool hangs on a spring at its own place: the one under the pointer holds still while its neighbours make room,
+// any of them can be thrown, and chips knock into each other.
 export default function StackBox() {
   const box = useRef<HTMLUListElement>(null);
   const [breaks, setBreaks] = useState<number[]>([]);
@@ -46,7 +47,7 @@ export default function StackBox() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const chips = [...el.querySelectorAll<HTMLElement>('li.chip')].map((node) => ({ node, x: 0, y: 0, vx: 0, vy: 0 }));
     let pointer: { x: number; y: number } | null = null, held: (typeof chips)[number] | null = null;
-    let grab = { x: 0, y: 0 }, raf = 0;
+    let grab = { x: 0, y: 0 }, raf = 0, aimed: (typeof chips)[number] | null = null;
     // Tap a tool and the chips spell its initials. Throw three and they make the hidden heart.
     let throws = 0, form: string | null = null, settling = false, over = 0, from = { x: 0, y: 0 };
     let places: { x: number; y: number }[] = [];
@@ -81,7 +82,22 @@ export default function StackBox() {
     }
     const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 
+    // The chip whose place is under the pointer. It goes by where the chip belongs, not where it is now,
+    // so reaching for a chip always brings it back under the cursor.
+    function under() {
+      if (!pointer) return null;
+      const { x, y } = pointer;
+      return chips.find(({ node: n }) => Math.abs(x - n.offsetLeft - n.offsetWidth / 2) <= n.offsetWidth / 2 + 5 && Math.abs(y - n.offsetTop - n.offsetHeight / 2) <= n.offsetHeight / 2 + 5) ?? null;
+    }
+    function aim(next: (typeof chips)[number] | null) {
+      if (next === aimed) return;
+      aimed?.node.classList.remove('near');
+      next?.node.classList.add('near');
+      aimed = next;
+    }
+
     function step() {
+      aim(form || held ? null : under());
       for (const [i, c] of chips.entries()) {
         const hx = c.node.offsetLeft, hy = c.node.offsetTop, w = c.node.offsetWidth, h = c.node.offsetHeight;
         if (form) {
@@ -95,12 +111,16 @@ export default function StackBox() {
           const x = pointer.x - grab.x - hx, y = pointer.y - grab.y - hy;
           c.vx = x - c.x; c.vy = y - c.y; c.x = x; c.y = y;
         } else {
-          c.vx += -c.x * 0.035; c.vy += -c.y * 0.035;
-          if (pointer && !held) {
-            const dx = hx + c.x + w / 2 - pointer.x, dy = hy + c.y + h / 2 - pointer.y, d = Math.hypot(dx, dy) || 1;
-            if (d < 80) { const push = (1 - d / 80) * 2.6; c.vx += (dx / d) * push; c.vy += (dy / d) * push; }
+          // Neighbours of the chosen chip lean a few pixels away from it.
+          let tx = 0, ty = 0;
+          if (aimed && c !== aimed) {
+            const n = aimed.node;
+            const dx = hx + w / 2 - (n.offsetLeft + n.offsetWidth / 2), dy = hy + h / 2 - (n.offsetTop + n.offsetHeight / 2), d = Math.hypot(dx, dy) || 1;
+            const lean = Math.max(0, 1 - d / 130) * 9;
+            tx = (dx / d) * lean; ty = (dy / d) * lean;
           }
-          c.vx *= 0.86; c.vy *= 0.86; c.x += c.vx; c.y += c.vy;
+          c.vx += (tx - c.x) * 0.05; c.vy += (ty - c.y) * 0.05;
+          c.vx *= 0.8; c.vy *= 0.8; c.x += c.vx; c.y += c.vy;
         }
         // Bounce off the sides of the tray.
         const left = -hx + 4, right = el.clientWidth - hx - w - 4, top = -hy + 4, bottom = el.clientHeight - hy - h - 4;
@@ -116,8 +136,8 @@ export default function StackBox() {
         if (ox <= 0 || oy <= 0) continue;
         const axis = ox < oy ? 'x' : 'y', v = axis === 'x' ? 'vx' : 'vy';
         const shift = (Math.min(ox, oy) / 2) * Math.sign((axis === 'x' ? dx : dy) || 1);
-        if (a !== held) { a[axis] -= shift; a[v] -= shift * 0.2; }
-        if (b !== held) { b[axis] += shift; b[v] += shift * 0.2; }
+        if (a !== held && a !== aimed) { a[axis] -= shift; a[v] -= shift * 0.2; }
+        if (b !== held && b !== aimed) { b[axis] += shift; b[v] += shift * 0.2; }
       }
       let moving = !!held;
       for (const c of chips) {
@@ -136,7 +156,7 @@ export default function StackBox() {
       pointer = at(e);
       if (form) { gather(null); return; }
       from = pointer;
-      held = chips.find((c) => c.node === e.target) ?? null;
+      held = under() ?? chips.find((c) => c.node === e.target) ?? null;
       if (held) {
         held.node.setPointerCapture(e.pointerId);
         grab = { x: pointer.x - held.node.offsetLeft - held.x, y: pointer.y - held.node.offsetTop - held.y };
@@ -157,7 +177,7 @@ export default function StackBox() {
       }
       wake();
     };
-    const leave = () => { if (!held) pointer = null; };
+    const leave = () => { if (!held) pointer = null; wake(); };
     el.addEventListener('pointerdown', down);
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerup', up);
