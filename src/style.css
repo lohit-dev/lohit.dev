@@ -371,3 +371,9 @@ a,.button{transition:color .2s,border-color .2s,background .2s var(--ease),trans
 .tray.heart li.chip:not(.key){background:var(--muted)}
 .tray li.chip{transition:clip-path .5s var(--ease),color .3s,background .3s}
 .found{position:absolute;inset:0 0 16px;display:grid;place-items:center;color:var(--text);pointer-events:none}
+.tray li.chip{position:relative}
+.tray li.chip::after{content:attr(data-code);position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--bg);opacity:0;transition:opacity .25s}
+.tray.word li.chip{clip-path:inset(3px calc(50% - 15px) round 7px);color:transparent;background:var(--accent)}
+.tray.word li.chip::after{opacity:1}
+.tray.word li.spare{opacity:0}
+.named{position:absolute;left:0;right:0;top:22px;margin:0;text-align:center;font:500 24px/1 Caveat,cursive;color:var(--text);pointer-events:none}
