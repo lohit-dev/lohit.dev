@@ -84,9 +84,7 @@ export default function App() {
             {issues.slice(0, Math.max(0, count - pulls.length)).map((i) => <Issue key={i.repo + i.id} {...i} />)}
           </ul>
           {count === pulls.length && merged === pulls.length && <Note shape="upturn" className="merged" say="every one got in" />}
-          {total > 3 && (
-            <button className="button more" aria-expanded={count > 3} onClick={() => setCount(count < total ? count + 3 : 3)}>{count < total ? 'See more' : 'Show less'}</button>
-          )}
+          {count < total && <button className="see-more" onClick={() => setCount(count + 3)}>see more</button>}
         </section>
 
 
