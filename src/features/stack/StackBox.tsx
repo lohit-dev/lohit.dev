@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { animate, useMotionValue } from 'motion/react';
-import { mainStack, stackRows } from '../data';
-import { extraCells } from '../lib/heart';
-import { codes } from '../lib/monogram';
-import { Tray } from '../lib/tray';
-import { Ink } from './Note';
+import { mainStack, stackRows } from '../../data';
+import { extraCells } from './heart';
+import { codes } from './pixelLetters';
+import { Tray } from './tray';
+import { Ink } from '../../components/Note';
 
 export default function StackBox() {
   const box = useRef<HTMLUListElement>(null);
@@ -38,7 +38,7 @@ export default function StackBox() {
   let number = 0;
 
   return (
-    <div className="tray-box">
+    <div className="relative">
       <ul className="tray" ref={box}>
         {stackRows.map((row, rowNumber) => (
           <Fragment key={rowNumber}>
@@ -63,12 +63,19 @@ export default function StackBox() {
         ))}
       </ul>
       {found && (
-        <div className="found" lang="de">
-          <span className="sr">ich liebe dich</span>
+        <div
+          className="pointer-events-none absolute inset-x-0 top-[calc(50%+84px)] grid place-items-center text-ink"
+          lang="de"
+        >
+          <span className="sr-only">ich liebe dich</span>
           <Ink phrase="ich liebe dich" progress={writing} size={30} />
         </div>
       )}
-      <p className="named" aria-live="polite">
+      <p
+        data-shape-name
+        className="pointer-events-none absolute inset-x-0 top-[22px] normal-nums m-0 text-center font-hand text-[24px] leading-none font-medium text-ink"
+        aria-live="polite"
+      >
         {!found && shape}
       </p>
     </div>

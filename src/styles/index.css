@@ -1,12 +1,43 @@
+/* Tailwind without its reset: base.css sets the defaults this site wants. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 @import './base.css';
-@import './intro.css';
-@import './hero.css';
-@import './experience.css';
-@import './projects.css';
-@import './open-source.css';
-@import './apps.css';
-@import './stack.css';
-@import './notes.css';
-@import './dock.css';
-@import './resume.css';
-@import './cursor.css';
+@import './animations.css';
+@import '../features/stack/stack.css';
+
+/* The colours follow the light or dark theme through the variables in base.css. */
+@theme inline {
+  --color-page: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --ease-glide: var(--ease);
+  --font-hand: Caveat, cursive;
+}
+
+/* Short names for the screen sizes and states used in the components. */
+@custom-variant phone (@media (max-width: 560px));
+@custom-variant light (:root[data-theme='light'] &);
+
+/* Links take the accent colour under the pointer. This is outside the layers so it wins over text colours. */
+@media (hover: hover) {
+  a:not([data-button]):hover,
+  [data-button]:not([data-primary]):hover {
+    color: var(--accent);
+  }
+  [data-button]:not([data-primary]):hover {
+    border-color: var(--accent);
+  }
+}
+
+/* The drawn cursor replaces the system one. */
+.own-cursor,
+.own-cursor * {
+  cursor: none !important;
+}
+.own-cursor input {
+  cursor: text !important;
+}

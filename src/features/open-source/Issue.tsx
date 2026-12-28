@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import Out from './Out';
+import { badge, extLink } from '../../components/classes';
+import Out from '../../components/Out';
+import { row, rowLinks, rowTitle } from './classes';
 
 export default function Issue({ repo, name, id, title }: { repo: string; name: string; id: number; title: string }) {
   const [live, setLive] = useState<{ title?: string; state?: string }>({});
@@ -13,18 +15,18 @@ export default function Issue({ repo, name, id, title }: { repo: string; name: s
   }, [repo, id]);
 
   return (
-    <li>
+    <li data-reveal className={row}>
       <div>
-        <Out className="title" href={url}>
+        <Out className={rowTitle} href={url}>
           {live.title ?? title}
         </Out>
-        <p>
-          <Out className="ext" href={url}>
+        <p className={rowLinks}>
+          <Out className={extLink} href={url}>
             {name} issue #{id}
           </Out>
         </p>
       </div>
-      <em className="open">{live.state === 'closed' ? 'Closed' : 'Open'}</em>
+      <em className={badge + ' text-muted'}>{live.state === 'closed' ? 'Closed' : 'Open'}</em>
     </li>
   );
 }

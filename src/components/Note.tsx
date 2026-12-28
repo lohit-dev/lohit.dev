@@ -8,7 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import letters from '../letters.json';
+import letters from '../data/letters.json';
 import { introPlays } from '../lib/intro';
 
 // Pencil marks, each drawn for its spot: loops around a number, a star, and arrows with a few words.
@@ -23,6 +23,49 @@ const shapes = {
   drop: ['0 0 40 36', 'M34 5C18 4 8 14 9 31', 'M2 24L9 32L16 24'],
   none: ['0 0 1 1'],
 };
+// Where each mark sits, and how its drawing and words are sized and tilted.
+const looks = {
+  around: { box: 'absolute -inset-x-3 -inset-y-[9px] text-ink', mark: 'size-full', words: '' },
+  beneath: {
+    box: 'absolute right-1.5 -bottom-1 left-0.5 h-4.5 text-accent',
+    mark: 'mb-1.5 size-full stroke-[2.4] [&_path]:stroke-[4]',
+    words: '',
+  },
+  flip: {
+    box: 'w-max absolute bottom-0 left-[122px] items-center gap-1.5 max-[351px]:[translate:-10px_0]',
+    mark: 'h-[22px] w-[30px]',
+    words: '-rotate-5',
+  },
+  merged: {
+    box: 'w-max mt-1.5 mr-2 ml-auto flex-row-reverse items-end gap-2',
+    mark: 'h-[34px] w-9',
+    words: '-rotate-3 [translate:0_6px]',
+  },
+  flick: {
+    box: 'w-max mx-auto mt-1.5 mb-1 items-start gap-1.5 [translate:14px_0]',
+    mark: 'h-[34px] w-[46px]',
+    words: 'rotate-4 [translate:0_20px]',
+  },
+  throw: {
+    box: 'w-max absolute right-4.5 bottom-7 items-end gap-1.5',
+    mark: 'h-6 w-[26px]',
+    words: '-rotate-3 [translate:0_4px]',
+  },
+  winner: { box: 'w-max absolute top-1 right-1.5 text-accent', mark: 'size-[34px] rotate-8', words: '' },
+  hi: {
+    box: 'w-max -mb-1.5 ml-[46px] items-end gap-1',
+    mark: 'size-[30px]',
+    words: '-order-1 -rotate-7 [translate:0_-10px]',
+  },
+  thanks: { box: 'w-max mt-1.5', mark: '', words: '-rotate-3' },
+};
+type Look = keyof typeof looks;
+
+const hand = 'pointer-events-none flex font-hand text-[19px] leading-none font-medium whitespace-nowrap normal-nums';
+const pen = 'overflow-visible fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round]';
+const inked =
+  'block overflow-visible fill-current stroke-current stroke-[14] [stroke-linecap:round] [stroke-linejoin:round]';
+
 export type Phrase = keyof typeof letters;
 
 // One letter: the pen traces its outline, then the ink settles in.
@@ -33,13 +76,15 @@ function Letter({ d, progress, from, to }: { d: string; progress: MotionValue<nu
   return <motion.path d={d} style={{ pathLength, fillOpacity, opacity }} />;
 }
 
-export function Ink({ phrase, progress, size = 19 }: { phrase: Phrase; progress: MotionValue<number>; size?: number }) {
+type InkProps = { phrase: Phrase; progress: MotionValue<number>; size?: number; className?: string };
+
+export function Ink({ phrase, progress, size = 19, className = '' }: InkProps) {
   const still = useReducedMotion();
   const { width, letters: glyphs } = letters[phrase];
   const step = 0.94 / glyphs.length;
   return (
     <svg
-      className="ink"
+      className={inked + ' ' + className}
       viewBox={`-20 -780 ${width + 40} 1060`}
       width={((width + 40) * size) / 1000}
       height={(1060 * size) / 1000}
@@ -64,12 +109,12 @@ export function Ink({ phrase, progress, size = 19 }: { phrase: Phrase; progress:
 // The pen follows the scroll: further down writes more, back up rubs it out. `intro` is for marks seen on load.
 export default function Note({
   shape,
-  className,
+  look,
   say,
   intro,
 }: {
   shape: keyof typeof shapes;
-  className: string;
+  look: Look;
   say?: Phrase;
   intro?: boolean;
 }) {
@@ -77,7 +122,7 @@ export default function Note({
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start end', className === 'thanks' ? 'end 0.93' : 'end 0.8'],
+    offset: ['start end', look === 'thanks' ? 'end 0.93' : 'end 0.8'],
   });
   const timed = useMotionValue(0);
   const progress = intro ? timed : scrollYProgress;
@@ -92,11 +137,13 @@ export default function Note({
   const lineShown = useTransform(line, (v) => (v > 0.005 ? 1 : 0));
   const headShown = useTransform(head, (v) => (v > 0.005 ? 1 : 0));
   const [box, ...paths] = shapes[shape];
+  // Marks that sit on top of something take its colour.
+  const colour = ['around', 'beneath', 'winner'].includes(look) ? '' : ' text-muted';
   return (
-    <span ref={ref} className={'note ' + shape + ' ' + className} aria-hidden="true">
+    <span ref={ref} className={hand + colour + ' ' + looks[look].box} aria-hidden="true">
       {paths.length > 0 && (
         <svg
-          className="mark"
+          className={pen + ' ' + looks[look].mark}
           viewBox={box}
           preserveAspectRatio={shape === 'ring' || shape === 'under' ? 'none' : undefined}
         >
@@ -110,8 +157,8 @@ export default function Note({
         </svg>
       )}
       {say && (
-        <b>
-          <Ink phrase={say} progress={words} size={className === 'thanks' ? 30 : 19} />
+        <b className={'block leading-[0] font-medium ' + looks[look].words}>
+          <Ink phrase={say} progress={words} size={look === 'thanks' ? 30 : 19} />
         </b>
       )}
     </span>

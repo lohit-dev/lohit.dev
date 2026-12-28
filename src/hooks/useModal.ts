@@ -5,7 +5,7 @@ export function useModal(open: boolean, close: () => void, opener: RefObject<HTM
   useEffect(() => {
     if (!open) return;
     const button = opener.current;
-    const behind = [document.getElementById('page')!, document.querySelector<HTMLElement>('.dock-wrap')!];
+    const behind = [document.getElementById('page')!, document.querySelector<HTMLElement>('[data-dock]')!];
     behind.forEach((el) => {
       el.inert = true;
     });

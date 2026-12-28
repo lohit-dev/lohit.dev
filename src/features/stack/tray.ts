@@ -1,8 +1,8 @@
 import { away, chipAt, keepInside, lean, offsetTo, paint, separate, spring, type Chip, type Point } from './chips';
 import { extraCells, heartCells } from './heart';
-import { prefersStill } from './media';
-import { codes, squares } from './monogram';
-import { buzz, thud } from './sound';
+import { prefersStill } from '../../lib/media';
+import { codes, squares } from './pixelLetters';
+import { buzz, thud } from '../../lib/sound';
 
 // Runs the stack's tray. Chips can be pointed at, thrown and tapped. Tapping one makes all the chips
 // spell its two letter code and leaves it coloured. Colour every chip and they make a heart.

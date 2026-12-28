@@ -90,8 +90,8 @@ export default function Banner() {
     };
   }, []);
   return (
-    <div className="banner">
-      <canvas ref={ref} aria-hidden="true" />
+    <div className="relative h-52 overflow-hidden rounded-[14px] border border-line bg-card phone:h-26">
+      <canvas ref={ref} className="block size-full touch-pan-y" aria-hidden="true" />
     </div>
   );
 }

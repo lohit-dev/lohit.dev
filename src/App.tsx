@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Counter from './components/Counter';
 import Cursor from './components/Cursor';
-import Dock from './components/Dock';
+import Dock from './features/dock/Dock';
 import Intro from './components/Intro';
 import Resume from './components/Resume';
 import { order } from './lib/order';
@@ -21,12 +21,12 @@ export default function App() {
   return (
     <>
       <Intro />
-      <a className="skip" href="#work">
+      <a className="absolute -top-[60px] left-3 z-70 rounded-lg bg-card px-3.5 py-2 focus:top-3" href="#work">
         Skip to experience
       </a>
-      <main id="page">
+      <main id="page" className="mx-auto max-w-[640px] px-5 pt-[clamp(48px,10vh,96px)] pb-[140px]">
         <Hero />
-        <section id="work" className="enter" style={order(6)}>
+        <section id="work" className="mt-20 animate-enter" style={order(6)}>
           <h2>Experience</h2>
           <Experience />
         </section>

@@ -1,15 +1,15 @@
 import Note from '../components/Note';
-import StackBox from '../components/StackBox';
+import StackBox from '../features/stack/StackBox';
 
 export default function Stack() {
   return (
-    <section id="stack">
-      <h2>Stack</h2>
-      <div className="tray-wrap">
+    <section id="stack" className="mt-20">
+      <h2 data-reveal>Stack</h2>
+      <div className="relative">
         <StackBox />
-        <Note shape="lift" className="throw" say="go on, throw one" />
+        <Note shape="lift" look="throw" say="go on, throw one" />
       </div>
-      <p className="muted">
+      <p className="text-muted">
         I write most of my code by hand. The Android apps are the exception: AI helps there, and I read every change.
       </p>
     </section>

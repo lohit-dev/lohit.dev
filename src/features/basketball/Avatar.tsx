@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, AnimatePresence, motion, useMotionValue, useSpring, useTransform, useVelocity } from 'motion/react';
-import front from '../assets/avatar-front.webp';
-import back from '../assets/avatar-back.webp';
-import { fly, type Shot } from '../lib/flight';
-import { courtAround, nextSpot } from '../lib/hoop';
-import { party } from '../lib/party';
-import { launch, REACH, type Point } from '../lib/sling';
-import { buzz, thud } from '../lib/sound';
+import front from '../../assets/avatar-front.webp';
+import back from '../../assets/avatar-back.webp';
+import { fly, type Shot } from './flight';
+import { courtAround, nextSpot } from './physics';
+import { party } from '../../lib/party';
+import { launch, REACH, type Point } from './sling';
+import { buzz, thud } from '../../lib/sound';
 import AimGuide from './AimGuide';
 import Hoop from './Hoop';
 
 const SMALL = 0.5;
+// One side of the coin.
+const face =
+  'absolute inset-0 grid place-items-center overflow-hidden rounded-[50%] bg-black [backface-visibility:hidden]';
 const PITCH = { rim: 520, board: 240, floor: 130, wall: 130 };
 // How long an unused hoop stays up.
-const LINGER = 12000;
+const LINGER = 6000;
 
 // The same angle, written between -180 and 180 degrees.
 function shortest(degrees: number) {
@@ -126,7 +129,8 @@ export default function Avatar() {
       {aim && <AimGuide from={aim.from} speed={aim.speed} streak={streak.current} />}
       <motion.button
         ref={coin}
-        className="avatar"
+        data-avatar
+        className="absolute bottom-0 left-4.5 z-5 grid size-23 cursor-pointer place-items-center rounded-[50%] border border-line bg-page p-0 [box-shadow:0_0_0_5px_var(--bg)] [perspective:600px]"
         aria-label="Flip the picture. It can also be pulled back and thrown."
         aria-pressed={flipped}
         drag
@@ -159,16 +163,16 @@ export default function Avatar() {
         }}
       >
         <motion.span
-          className="coin"
+          className="pointer-events-none relative block size-full [transform-style:preserve-3d]"
           initial={false}
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ type: 'spring', stiffness: 130, damping: 15 }}
         >
-          <span className="face">
-            <img src={front} alt="" draggable={false} />
+          <span className={face}>
+            <img className="size-full object-cover" src={front} alt="" draggable={false} />
           </span>
-          <span className="face back">
-            <img src={back} alt="" draggable={false} />
+          <span className={face + ' [transform:rotateY(180deg)]'}>
+            <img className="size-full object-cover" src={back} alt="" draggable={false} />
           </span>
         </motion.span>
       </motion.button>

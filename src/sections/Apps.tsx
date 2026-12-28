@@ -1,3 +1,4 @@
+import { badge } from '../components/classes';
 import Note from '../components/Note';
 import { useState } from 'react';
 import { motion } from 'motion/react';
@@ -40,6 +41,8 @@ const galleries = [
   },
 ];
 
+const swatch = 'grid size-6 place-items-center rounded-[50%] p-0';
+
 // The front screen sits above its two neighbours, and the hidden ones sit below.
 function stacking(depth: number, hidden: boolean) {
   if (hidden) return 0;
@@ -52,7 +55,10 @@ function Deck({ shots }: { shots: { src: string; alt: string }[] }) {
   const [front, setFront] = useState(0);
   const next = () => setFront((f) => (f + 1) % shots.length);
   return (
-    <div className="deck">
+    <div
+      data-reveal
+      className="relative grid h-128 justify-items-center overflow-hidden rounded-[14px] bg-card pt-5 max-[641px]:h-[470px]"
+    >
       {shots.map((shot, i) => {
         const depth = (i - front + shots.length) % shots.length;
         const side = depth === 1 ? 1 : depth === shots.length - 1 ? -1 : 0;
@@ -60,6 +66,8 @@ function Deck({ shots }: { shots: { src: string; alt: string }[] }) {
         return (
           <motion.img
             key={i}
+            data-screen
+            className="h-[473px] w-56 cursor-pointer touch-pan-y rounded-2xl border border-line [box-shadow:0_8px_20px_-12px_rgba(0,0,0,0.5)] [grid-area:1/1] max-[641px]:h-[397px] max-[641px]:w-47"
             src={shot.src}
             alt={shot.alt}
             draggable={false}
@@ -82,7 +90,10 @@ function Deck({ shots }: { shots: { src: string; alt: string }[] }) {
           />
         );
       })}
-      <button className="sr focusable" onClick={next}>
+      <button
+        className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:bottom-0 focus-visible:z-9 focus-visible:rounded-full focus-visible:bg-card focus-visible:px-3.5 focus-visible:py-2"
+        onClick={next}
+      >
         Next screenshot
       </button>
     </div>
@@ -101,26 +112,38 @@ export default function Apps() {
     alt: `${app.name} ${screen} screen with sample data`,
   }));
   return (
-    <section id="apps">
-      <h2>Apps on the Play Store</h2>
-      <div className="tabs">
+    <section id="apps" className="mt-20">
+      <h2 data-reveal>Apps on the Play Store</h2>
+      <div className="mx-auto mb-3 flex w-max rounded-xl bg-card p-1">
         {galleries.map((g, i) => (
-          <button key={g.name} aria-pressed={tab === i} onClick={() => setTab(i)}>
-            {tab === i && <motion.i layoutId="app-tab" />}
-            <span>{g.name}</span>
+          <button
+            key={g.name}
+            className="relative min-h-9 rounded-lg px-4 text-[13.5px] font-medium"
+            aria-pressed={tab === i}
+            onClick={() => setTab(i)}
+          >
+            {tab === i && <motion.i layoutId="app-tab" className="absolute inset-0 rounded-lg bg-line" />}
+            <span className="relative">{g.name}</span>
           </button>
         ))}
       </div>
-      <div className="showcase">
+      <div className="relative">
         <Deck key={tab} shots={shots} />
-        <div className="swatches">
+        {/* The colour picker: down the right side, or along the bottom on a narrow screen. */}
+        <div className="absolute top-1/2 right-[22px] z-5 flex flex-col items-center rounded-[99px] border border-line bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] p-1 [translate:0_-50%] max-[641px]:top-auto max-[641px]:right-auto max-[641px]:bottom-2 max-[641px]:left-1/2 max-[641px]:flex-row max-[641px]:[translate:-50%_0]">
           <button
-            className="mode"
+            className={swatch + ' text-ink'}
             onClick={() => setDark((d) => !d)}
             aria-label={dark ? 'Show light screens' : 'Show dark screens'}
             title={dark ? 'Light' : 'Dark'}
           >
-            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+            <svg
+              className="fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+              width="13"
+              height="13"
+              aria-hidden="true"
+            >
               {dark ? (
                 <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" />
               ) : (
@@ -128,10 +151,14 @@ export default function Apps() {
               )}
             </svg>
           </button>
-          <span role="group" aria-label="Screen colour">
+          <span className="flex flex-col items-center max-[641px]:flex-row" role="group" aria-label="Screen colour">
             {colours.map(([name, dot], i) => (
               <button
                 key={name}
+                className={
+                  swatch +
+                  " before:size-3 before:rounded-[50%] before:bg-current before:content-[''] aria-pressed:[box-shadow:inset_0_0_0_1.5px_var(--text)]"
+                }
                 style={{ color: dot }}
                 aria-label={name}
                 title={name}
@@ -142,18 +169,28 @@ export default function Apps() {
           </span>
         </div>
       </div>
-      <p className="sr">{app.name}. Tap or flick a screen.</p>
-      <Note shape="loop" className="flick" say="tap or flick a screen" />
-      <ul className="rows apps">
+      <p className="sr-only my-2">{app.name}. Tap or flick a screen.</p>
+      <Note shape="loop" look="flick" say="tap or flick a screen" />
+      <ul>
         {apps.map((app) => (
-          <motion.li key={app.id} whileHover={{ x: 4 }} tabIndex={-1} whileTap={{ scale: 0.98 }}>
-            <Out href={playStore(app.id)}>
-              <img src={app.icon} alt="" width="44" height="44" />
-              <span>
-                <b>{app.name}</b>
-                <small>{app.line}</small>
+          <motion.li
+            key={app.id}
+            data-reveal
+            className="border-b border-line"
+            whileHover={{ x: 4 }}
+            tabIndex={-1}
+            whileTap={{ scale: 0.98 }}
+          >
+            <Out
+              className="flex min-h-18 items-center justify-between gap-3.5 py-3.5 no-underline"
+              href={playStore(app.id)}
+            >
+              <img className="rounded-xl object-cover" src={app.icon} alt="" width="44" height="44" />
+              <span className="flex-1">
+                <b className="block font-semibold">{app.name}</b>
+                <small className="text-[13.5px] text-muted">{app.line}</small>
               </span>
-              <em>Get it</em>
+              <em className={badge}>Get it</em>
             </Out>
           </motion.li>
         ))}

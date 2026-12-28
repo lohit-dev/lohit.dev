@@ -1,9 +1,7 @@
 // Each block animates in the first time enough of it is in view. Anything already on screen is left alone.
 export function revealOnScroll() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-  const targets = document.querySelectorAll<HTMLElement>(
-    'section:not(#work) > h2, .xp > p, .xp li, .cards > *, .rows > li, #stack > .tray, .graph, #open-source > p, #about > p, .deck, .counter, footer > *',
-  );
+  const targets = document.querySelectorAll<HTMLElement>('[data-reveal], footer > *');
   const timers: number[] = [];
   const watcher = new IntersectionObserver(
     (entries) => {

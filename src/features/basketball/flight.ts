@@ -1,4 +1,4 @@
-import { step, STEP, type Ball, type Court, type Hit } from './hoop';
+import { step, STEP, type Ball, type Court, type Hit } from './physics';
 
 // How the throw has gone so far.
 export type Shot = { scored: boolean; clean: boolean; banked: boolean };

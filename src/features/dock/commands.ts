@@ -1,4 +1,4 @@
-import { profile, projects } from '../data';
+import { profile, projects } from '../../data';
 
 export const places = [
   ['home', 'Home'],

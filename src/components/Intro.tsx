@@ -41,15 +41,20 @@ export default function Intro() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="intro"
+          className="fixed inset-0 z-80 grid place-items-center rounded-b-[28px] bg-page"
+          data-intro-screen
           aria-hidden="true"
           onClick={leave}
           exit={{ y: '-100%' }}
           transition={{ type: 'tween', duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div>
-            <Ink phrase="come on in" progress={words} size={100} />
-            <svg viewBox="0 0 200 24" preserveAspectRatio="none">
+          <div className="grid justify-items-center text-ink">
+            <Ink phrase="come on in" progress={words} size={100} className="h-auto max-w-[86vw]" />
+            <svg
+              className="h-6 w-[min(300px,62vw)] overflow-visible fill-none stroke-accent stroke-3 [stroke-linecap:round]"
+              viewBox="0 0 200 24"
+              preserveAspectRatio="none"
+            >
               <motion.path d="M4 16C52 6 128 4 196 11" style={{ pathLength: line, opacity: lineShown }} />
             </svg>
           </div>

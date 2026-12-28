@@ -20,4 +20,4 @@ for phrase in PHRASES:
             letters.append(pen.getCommands())
         x += glyphs[name].width
     out[phrase] = {'width': x, 'letters': letters}
-(root / 'src/letters.json').write_text(json.dumps(out, separators=(',', ':')))
+(root / 'src/data/letters.json').write_text(json.dumps(out, separators=(',', ':')))

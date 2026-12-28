@@ -1,23 +1,24 @@
 import { profile } from '../data';
+import { button, buttonRow, primaryButton } from './classes';
 import Email from './Email';
 import Out from './Out';
 import { openResume } from './Resume';
 
 export default function Contact() {
   return (
-    <div className="buttons">
+    <div className={buttonRow}>
       {profile.email && (
-        <a className="button primary" href={'mailto:' + profile.email}>
+        <a data-button data-primary className={primaryButton} href={'mailto:' + profile.email}>
           Email me
         </a>
       )}
-      <Out className={'button' + (profile.email ? '' : ' primary')} href={profile.linkedin}>
+      <Out button className={button} href={profile.linkedin}>
         LinkedIn
       </Out>
-      <Out className="button" href={profile.github}>
+      <Out button className={button} href={profile.github}>
         GitHub
       </Out>
-      <button className="button" onClick={openResume}>
+      <button data-button className={button + ' cursor-pointer'} onClick={openResume}>
         Résumé
       </button>
       {profile.email && <Email />}

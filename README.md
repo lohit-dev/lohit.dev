@@ -4,7 +4,7 @@ The portfolio of Dinavahi Lohith Sai, a backend developer working in Go, Rust an
 
 ```mermaid
 flowchart LR
-    data([src/data.ts]) --> app[React app]
+    data([src/data]) --> app[React app]
     app --> vite[Vite build]
     vite --> vercel[Vercel]
     vite --> docker[nginx container]
@@ -15,17 +15,22 @@ flowchart LR
 
 ## Stack
 
-TypeScript, React, Motion, Vite, Bun, Prettier, Husky, Docker, GitHub Actions.
+TypeScript, React, Tailwind CSS, Motion, Vite, Bun, Prettier, Husky, Docker, GitHub Actions.
 
 ## Where things are
 
-| Path             | What is in it                                                                               |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| `src/data.ts`    | Every fact on the page, and the rows of the stack                                           |
-| `src/sections`   | One file for each part of the page, top to bottom                                           |
-| `src/components` | Smaller pieces the sections use                                                             |
-| `src/lib`        | Plain TypeScript: the stack's chips (`tray.ts`) and the basketball (`hoop.ts`, `flight.ts`) |
-| `src/styles`     | One stylesheet for each area                                                                |
+| Path                   | What is in it                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| `src/data`             | Every fact on the page (`index.ts`) and two generated JSON files                       |
+| `src/sections`         | One file for each part of the page, top to bottom                                      |
+| `src/features`         | One folder for each bigger thing: basketball, dock, hero, open source, projects, stack |
+| `src/components`       | Small pieces used in several places                                                    |
+| `src/hooks`, `src/lib` | Shared hook and plain TypeScript helpers                                               |
+| `src/assets`           | Images the code imports, so Vite can rename them for caching                           |
+| `public`               | Files that need a fixed address, such as the social preview image                      |
+| `src/styles`           | Global CSS only: base elements, keyframes and the theme colours                        |
+
+Styling is Tailwind classes in the components. The one exception is the stack's tray (`features/stack/stack.css`), because `tray.ts` switches its classes on and off.
 
 ## Run
 
@@ -52,6 +57,6 @@ docker run --rm -p 8080:80 lohit.dev
 
 ## Editing
 
-Facts, links and pull requests live in `src/data.ts`.
+Facts, links and pull requests live in `src/data/index.ts`.
 
-The handwritten notes are letter outlines in `src/letters.json`. To add a phrase, put it in `scripts/letters.py` and run `python3 scripts/letters.py` (needs `fonttools` and `brotli`).
+The handwritten notes are letter outlines in `src/data/letters.json`. To add a phrase, put it in `scripts/letters.py` and run `python3 scripts/letters.py` (needs `fonttools` and `brotli`).

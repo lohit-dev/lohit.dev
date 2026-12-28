@@ -54,6 +54,47 @@ const flows: [Wire, Id][][] = [
 ];
 const HOP = 0.42;
 
+const wire = 'fill-none stroke-4 [stroke-linecap:round]';
+// A part lights up a moment after the request reaches it.
+const late = ' [transition-delay:0.3s]!';
+
+// One part of the system: a rounded square with an icon, and its name under it.
+function Tile({ x, y, name, icon, lit }: { x: number; y: number; name: string; icon: string; lit: boolean }) {
+  return (
+    <g>
+      <g
+        className={
+          'origin-center [transform-box:fill-box] [transition:scale_0.4s_cubic-bezier(0.3,1.7,0.4,1)]' +
+          (lit ? ' [scale:1.1]' + late : '')
+        }
+      >
+        <rect
+          className={
+            'stroke-2 [transition:fill_0.25s,stroke_0.25s]' +
+            (lit ? ' fill-accent stroke-accent' + late : ' fill-page stroke-line')
+          }
+          x={x - 22}
+          y={y - 22}
+          width="44"
+          height="44"
+          rx="12"
+        />
+        <path
+          className={
+            'fill-none [transition:stroke_0.25s] [stroke-linecap:round] [stroke-linejoin:round]' +
+            (lit ? ' stroke-page stroke-[1.5]' + late : ' stroke-ink stroke-[1.3]')
+          }
+          d={icon}
+          transform={`translate(${x - 10} ${y - 10}) scale(1.25)`}
+        />
+      </g>
+      <text className="fill-ink text-[11px] font-semibold phone:text-[13px]" x={x} y={y + 37} textAnchor="middle">
+        {name}
+      </text>
+    </g>
+  );
+}
+
 export default function Architecture() {
   const svg = useRef<SVGSVGElement>(null);
   const visible = useInView(svg, { amount: 0.4 });
@@ -77,9 +118,10 @@ export default function Architecture() {
   const lit = (id: Id) => still || id === 'users' || taken.some(([, to]) => to === id);
 
   return (
-    <div className="viz arch">
+    <div className="grid w-full justify-items-center gap-3 p-4 text-[13px]">
       <svg
         ref={svg}
+        className="h-auto w-full max-w-[560px] overflow-visible"
         viewBox="0 0 360 180"
         role="img"
         aria-label="Design: users reach a load balancer in front of the API servers, backed by Postgres and Redis, with workers running queued jobs."
@@ -87,7 +129,7 @@ export default function Architecture() {
         {Object.entries(wires).map(([id, d], i) => (
           <motion.path
             key={id}
-            className={'wire' + (still ? ' on' : '')}
+            className={wire + (still ? ' stroke-accent' : ' stroke-line')}
             d={d}
             initial={still ? false : { pathLength: 0 }}
             animate={seen ? { pathLength: 1 } : undefined}
@@ -97,7 +139,7 @@ export default function Architecture() {
         {taken.map(([wire]) => (
           <motion.path
             key={flow + wire}
-            className="wire on"
+            className={wire + ' stroke-accent'}
             d={wires[wire]}
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
@@ -113,15 +155,7 @@ export default function Architecture() {
               animate={seen ? { opacity: 1, scale: 1 } : undefined}
               transition={{ type: 'spring', stiffness: 260, damping: 18, delay: i * 0.08 }}
             >
-              <g className={'tile' + (lit(id) ? ' lit' : '')}>
-                <g className="face-of">
-                  <rect x={n.x - 22} y={n.y - 22} width="44" height="44" rx="12" />
-                  <path d={n.icon} transform={`translate(${n.x - 10} ${n.y - 10}) scale(1.25)`} />
-                </g>
-                <text x={n.x} y={n.y + 37} textAnchor="middle">
-                  {n.name}
-                </text>
-              </g>
+              <Tile {...n} lit={lit(id)} />
             </motion.g>
           );
         })}

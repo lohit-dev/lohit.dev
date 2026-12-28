@@ -1,0 +1,184 @@
+/* Keyframes, and the few effects that utility classes can't express. */
+@theme inline {
+  --animate-enter: enter 0.7s var(--ease) calc(var(--i) * 70ms) both;
+  --animate-scan: scan 3.6s ease-in-out infinite;
+  --animate-drift: drift 26s linear infinite;
+  --animate-slide: slide 2.1s linear infinite;
+  --animate-fall: fall 3s var(--ease) infinite both;
+  --animate-grow: grow 1.8s ease-in-out infinite alternate;
+  --animate-bell: bell 2.8s ease-in-out infinite;
+  --animate-turn: turn 4s linear infinite;
+  --animate-look: look 0.7s var(--ease);
+  --animate-burst: burst 0.42s var(--ease) forwards;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes scan {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    30% {
+      transform: translateY(118px);
+      opacity: 1;
+    }
+    31%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    to {
+      translate: -25% 0;
+    }
+  }
+  @keyframes slide {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(48px);
+      opacity: 0;
+    }
+  }
+  @keyframes fall {
+    0% {
+      transform: translateY(-14px);
+      opacity: 0;
+    }
+    20%,
+    80% {
+      transform: none;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0.4);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes bell {
+    0%,
+    60%,
+    100% {
+      rotate: 0deg;
+    }
+    68% {
+      rotate: 14deg;
+    }
+    76% {
+      rotate: -11deg;
+    }
+    84% {
+      rotate: 7deg;
+    }
+    92% {
+      rotate: -3deg;
+    }
+  }
+  @keyframes turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes look {
+    30% {
+      translate: 2px -1px;
+      rotate: 12deg;
+    }
+    65% {
+      translate: -1px 1px;
+      rotate: -8deg;
+    }
+  }
+  @keyframes burst {
+    from {
+      transform: translateY(-6px) scaleY(0.4);
+    }
+    to {
+      transform: translateY(-24px) scaleY(1);
+      opacity: 0;
+    }
+  }
+}
+
+/* The page waits for the welcome screen. */
+[data-intro] .animate-enter {
+  animation-play-state: paused;
+}
+/* Drawings stop while they are off screen. */
+[data-playing='false'] * {
+  animation-play-state: paused !important;
+}
+
+/* Blocks marked data-reveal slide in when scrolled to. lib/reveal.ts adds these two classes. */
+.rise {
+  opacity: 0;
+  translate: 0 40px;
+  scale: 0.96;
+}
+.rise.shown {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+  transition:
+    opacity 0.7s var(--ease) var(--delay),
+    translate 0.9s var(--ease) var(--delay),
+    scale 0.9s var(--ease) var(--delay);
+}
+/* The contribution graph wipes in from the left instead. */
+[data-reveal='graph'].rise {
+  translate: none;
+  scale: 1;
+}
+[data-reveal='graph'].rise svg {
+  clip-path: inset(0 100% 0 0);
+}
+[data-reveal='graph'].rise.shown svg {
+  clip-path: inset(0);
+  transition: clip-path 1.3s var(--ease) calc(var(--delay) + 0.2s);
+}
+
+/* Switching theme spreads out from the click. */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: wipe 0.6s var(--ease);
+}
+@keyframes wipe {
+  from {
+    clip-path: circle(0 at var(--tx) var(--ty));
+  }
+  to {
+    clip-path: circle(150% at var(--tx) var(--ty));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

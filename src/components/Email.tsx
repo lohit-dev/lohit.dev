@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { profile } from '../data';
 import { party } from '../lib/party';
+import { badge } from './classes';
 
 export default function Email() {
   const [copied, setCopied] = useState(false);
@@ -17,23 +18,31 @@ export default function Email() {
     );
   }
   return (
-    <button className="address" onClick={copy} aria-label={'Copy ' + profile.email}>
-      <span>{profile.email}</span>
-      <span className="copy">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.em
-            key={String(copied)}
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.6, opacity: 0 }}
-          >
-            {copied ? 'Copied' : 'Copy'}
-          </motion.em>
-        </AnimatePresence>
-      </span>
-      <span className="sr" role="status">
-        {copied ? 'Email address copied' : ''}
-      </span>
-    </button>
+    // The wrapper takes the whole row, so the button stays only as wide as its words.
+    <div className="basis-full">
+      <button
+        className="flex min-h-11 items-center gap-2.5 text-[14px] text-muted hover:text-ink"
+        onClick={copy}
+        aria-label={'Copy ' + profile.email}
+      >
+        <span className="select-text">{profile.email}</span>
+        <span className="inline-grid justify-items-start">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.em
+              className={badge + ' [grid-area:1/1]'}
+              key={String(copied)}
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+            >
+              {copied ? 'Copied' : 'Copy'}
+            </motion.em>
+          </AnimatePresence>
+        </span>
+        <span className="sr-only" role="status">
+          {copied ? 'Email address copied' : ''}
+        </span>
+      </button>
+    </div>
   );
 }
