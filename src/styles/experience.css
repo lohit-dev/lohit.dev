@@ -1,0 +1,163 @@
+.xp {
+  display: grid;
+  gap: 18px;
+}
+.xp > header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.xp header p,
+.xp time {
+  color: var(--muted);
+  font-size: 14px;
+}
+.xp .months {
+  font-size: 19px;
+  line-height: 1;
+  color: var(--text);
+}
+.xp .months b {
+  font-size: clamp(84px, 22vw, 128px);
+  letter-spacing: -0.06em;
+  font-weight: 600;
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.xp ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.xp li {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.xp li:first-child {
+  grid-column: 1/-1;
+}
+.xp li h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.xp li p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.xp svg {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 6px;
+  overflow: visible;
+  fill: var(--accent);
+}
+.xp path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.xp path.faint {
+  stroke: var(--line);
+}
+.xp .slide {
+  animation: slide 2.1s linear infinite;
+}
+.xp .drop {
+  animation: drop 3s var(--ease) infinite both;
+}
+.xp .grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow 1.8s ease-in-out infinite alternate;
+}
+.xp .ring {
+  transform-origin: 32px 16px;
+  animation: ring 2.8s ease-in-out infinite;
+}
+.xp .spin {
+  transform-origin: 32px 32px;
+  animation: spin 4s linear infinite;
+}
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes ring {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  68% {
+    rotate: 14deg;
+  }
+  76% {
+    rotate: -11deg;
+  }
+  84% {
+    rotate: 7deg;
+  }
+  92% {
+    rotate: -3deg;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (max-width: 560px) {
+  .xp ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .scan,
+  .xp svg * {
+    animation: none !important;
+  }
+}

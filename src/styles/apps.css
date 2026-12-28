@@ -1,0 +1,142 @@
+.apps span {
+  flex: 1;
+}
+.apps b {
+  display: block;
+  font-weight: 600;
+}
+.apps small {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.deck {
+  position: relative;
+  height: 512px;
+  display: grid;
+  justify-items: center;
+  background: var(--card);
+  padding-top: 20px;
+  overflow: hidden;
+}
+.deck + p {
+  margin: 8px 0;
+}
+.apps img {
+  object-fit: cover;
+  border-radius: 12px;
+}
+.apps a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  padding: 14px 0;
+  justify-content: space-between;
+  min-height: 72px;
+}
+.tabs button {
+  position: relative;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.tabs i {
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+}
+.tabs span {
+  position: relative;
+}
+.deck img {
+  grid-area: 1/1;
+  width: 224px;
+  height: 473px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  touch-action: pan-y;
+  border-radius: 16px;
+}
+.tabs {
+  display: flex;
+  width: max-content;
+  margin: 0 auto 12px;
+  padding: 4px;
+  background: var(--card);
+  border-radius: 12px;
+}
+.tabs button,
+.tabs i {
+  border-radius: 8px;
+}
+.showcase {
+  position: relative;
+}
+.swatches {
+  position: absolute;
+  z-index: 5;
+  right: 22px;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 4px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+.swatches,
+.swatches span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.swatches button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+}
+.swatches span button::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.swatches span button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+.swatches .mode {
+  color: var(--text);
+}
+.swatches svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 640px) {
+  .swatches {
+    right: auto;
+    top: auto;
+    bottom: 8px;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .swatches,
+  .swatches span {
+    flex-direction: row;
+  }
+  .deck {
+    height: 470px;
+  }
+  .deck img {
+    width: 188px;
+    height: 397px;
+  }
+}

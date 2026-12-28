@@ -1,7 +1,15 @@
 import { useEffect, useRef } from 'react';
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
 import letters from '../letters.json';
-import { introPlays } from '../intro';
+import { introPlays } from '../lib/intro';
 
 // Pencil marks, each drawn for its spot: loops around a number, a star, and arrows with a few words.
 const shapes = {
@@ -30,17 +38,47 @@ export function Ink({ phrase, progress, size = 19 }: { phrase: Phrase; progress:
   const { width, letters: glyphs } = letters[phrase];
   const step = 0.94 / glyphs.length;
   return (
-    <svg className="ink" viewBox={`-20 -780 ${width + 40} 1060`} width={((width + 40) * size) / 1000} height={(1060 * size) / 1000}>
-      {glyphs.map((d, i) => (still ? <path key={i} d={d} /> : <Letter key={phrase + i} d={d} progress={progress} from={i * step} to={Math.min(0.96, i * step + step * 1.8)} />))}
+    <svg
+      className="ink"
+      viewBox={`-20 -780 ${width + 40} 1060`}
+      width={((width + 40) * size) / 1000}
+      height={(1060 * size) / 1000}
+    >
+      {glyphs.map((d, i) =>
+        still ? (
+          <path key={i} d={d} />
+        ) : (
+          <Letter
+            key={phrase + i}
+            d={d}
+            progress={progress}
+            from={i * step}
+            to={Math.min(0.96, i * step + step * 1.8)}
+          />
+        ),
+      )}
     </svg>
   );
 }
 
 // The pen follows the scroll: further down writes more, back up rubs it out. `intro` is for marks seen on load.
-export default function Note({ shape, className, say, intro }: { shape: keyof typeof shapes; className: string; say?: Phrase; intro?: boolean }) {
+export default function Note({
+  shape,
+  className,
+  say,
+  intro,
+}: {
+  shape: keyof typeof shapes;
+  className: string;
+  say?: Phrase;
+  intro?: boolean;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const still = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', className === 'thanks' ? 'end 0.93' : 'end 0.8'] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', className === 'thanks' ? 'end 0.93' : 'end 0.8'],
+  });
   const timed = useMotionValue(0);
   const progress = intro ? timed : scrollYProgress;
   useEffect(() => {
@@ -57,11 +95,25 @@ export default function Note({ shape, className, say, intro }: { shape: keyof ty
   return (
     <span ref={ref} className={'note ' + shape + ' ' + className} aria-hidden="true">
       {paths.length > 0 && (
-        <svg className="mark" viewBox={box} preserveAspectRatio={shape === 'ring' || shape === 'under' ? 'none' : undefined}>
-          {paths.map((d, i) => <motion.path key={d} d={d} style={still ? undefined : { pathLength: i ? head : line, opacity: i ? headShown : lineShown }} />)}
+        <svg
+          className="mark"
+          viewBox={box}
+          preserveAspectRatio={shape === 'ring' || shape === 'under' ? 'none' : undefined}
+        >
+          {paths.map((d, i) => (
+            <motion.path
+              key={d}
+              d={d}
+              style={still ? undefined : { pathLength: i ? head : line, opacity: i ? headShown : lineShown }}
+            />
+          ))}
         </svg>
       )}
-      {say && <b><Ink phrase={say} progress={words} size={className === 'thanks' ? 30 : 19} /></b>}
+      {say && (
+        <b>
+          <Ink phrase={say} progress={words} size={className === 'thanks' ? 30 : 19} />
+        </b>
+      )}
     </span>
   );
 }

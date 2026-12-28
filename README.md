@@ -1,25 +1,57 @@
 # lohit.dev
 
-Personal portfolio of **Dinavahi Lohith Sai**: [lohitdev.vercel.app](https://lohitdev.vercel.app)
+The portfolio of Dinavahi Lohith Sai, a backend developer working in Go, Rust and TypeScript. It is a single page with projects, open source pull requests, Android apps and a few things to play with. It is live at [lohitdev.vercel.app](https://lohitdev.vercel.app).
 
-React, TypeScript and Motion, built with Vite.
+```mermaid
+flowchart LR
+    data([src/data.ts]) --> app[React app]
+    app --> vite[Vite build]
+    vite --> vercel[Vercel]
+    vite --> docker[nginx container]
+    app -.-> graph[(contribution graph API)]
+    app -.-> counter[(count.getloli.com)]
+    app -.-> github[(GitHub issues API)]
+```
+
+## Stack
+
+TypeScript, React, Motion, Vite, Bun, Prettier, Husky, Docker, GitHub Actions.
+
+## Where things are
+
+| Path             | What is in it                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `src/data.ts`    | Every fact on the page, and the rows of the stack                                           |
+| `src/sections`   | One file for each part of the page, top to bottom                                           |
+| `src/components` | Smaller pieces the sections use                                                             |
+| `src/lib`        | Plain TypeScript: the stack's chips (`tray.ts`) and the basketball (`hoop.ts`, `flight.ts`) |
+| `src/styles`     | One stylesheet for each area                                                                |
 
 ## Run
 
 ```bash
-npm ci
-npm run dev
-npm run build     # output in dist/
+bun install
+bun run dev
 ```
 
-## Edit
+Or with Docker, on http://localhost:8080:
 
-All facts, links and pull requests live in `src/data.ts`. Add a pull request as one line in `pulls`; the count updates itself.
+```bash
+docker build -t lohit.dev .
+docker run --rm -p 8080:80 lohit.dev
+```
 
-## Handwriting
+## Scripts
 
-The handwritten notes are letter outlines in `src/letters.json`. After adding a phrase to `scripts/letters.py`, run `python3 scripts/letters.py` (needs `fonttools` and `brotli`).
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `bun run build`   | Type-check and build into `dist/`              |
+| `bun run format`  | Format everything with Prettier                |
+| `bun run check`   | Format check and type check (runs on commit)   |
+| `bun run contrib` | Save a fallback copy of the contribution graph |
 
-## Contribution graph and visitor counter
+## Editing
 
-The graph loads live; `npm run contrib` saves a fallback snapshot. The counter is count.getloli.com, with a placeholder sprite from Moe-Counter (`src/assets/moe`).
+Facts, links and pull requests live in `src/data.ts`.
+
+The handwritten notes are letter outlines in `src/letters.json`. To add a phrase, put it in `scripts/letters.py` and run `python3 scripts/letters.py` (needs `fonttools` and `brotli`).

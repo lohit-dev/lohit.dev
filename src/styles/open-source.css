@@ -1,0 +1,90 @@
+.pulls small {
+  display: block;
+  color: var(--muted);
+}
+.pulls em {
+  color: var(--accent);
+}
+.graph svg {
+  width: 100%;
+  display: block;
+}
+.graph rect {
+  fill: var(--line);
+}
+.graph rect.l1 {
+  fill: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.graph rect.l2 {
+  fill: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+.graph rect.l3 {
+  fill: color-mix(in srgb, var(--accent) 80%, var(--line));
+}
+.graph rect.l4 {
+  fill: var(--accent);
+}
+
+.pulls li {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+}
+.pulls .title:hover {
+  text-decoration: underline;
+}
+.pulls .title {
+  text-decoration: none;
+  display: block;
+}
+.pulls p,
+.card .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.graph {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  background: var(--card);
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 18px;
+  border-radius: 10px;
+}
+.graph.rise {
+  translate: none;
+  scale: 1;
+}
+.graph.rise svg {
+  clip-path: inset(0 100% 0 0);
+}
+.graph.rise.shown svg {
+  clip-path: inset(0);
+  transition: clip-path 1.3s var(--ease) calc(var(--delay) + 0.2s);
+}
+.pulls em.open {
+  color: var(--muted);
+}
+.see-more {
+  justify-self: center;
+  display: block;
+  margin: 6px auto 0;
+  padding: 12px 16px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.see-more:hover,
+.see-more:focus-visible {
+  color: var(--accent);
+}

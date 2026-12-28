@@ -1,0 +1,4 @@
+dist
+bun.lock
+src/letters.json
+src/contrib.json

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Out } from '../App';
+import Out from './Out';
 
 export default function Issue({ repo, name, id, title }: { repo: string; name: string; id: number; title: string }) {
   const [live, setLive] = useState<{ title?: string; state?: string }>({});
@@ -15,8 +15,14 @@ export default function Issue({ repo, name, id, title }: { repo: string; name: s
   return (
     <li>
       <div>
-        <Out className="title" href={url}>{live.title ?? title}</Out>
-        <p><Out className="ext" href={url}>{name} issue #{id}</Out></p>
+        <Out className="title" href={url}>
+          {live.title ?? title}
+        </Out>
+        <p>
+          <Out className="ext" href={url}>
+            {name} issue #{id}
+          </Out>
+        </p>
       </div>
       <em className="open">{live.state === 'closed' ? 'Closed' : 'Open'}</em>
     </li>

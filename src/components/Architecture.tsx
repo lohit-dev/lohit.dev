@@ -3,25 +3,54 @@ import { motion, useInView, useReducedMotion } from 'motion/react';
 
 // The backend's design as a running system: one request at a time, lighting each part as it arrives.
 const nodes = {
-  users: { x: 28, y: 86, name: 'Users', icon: 'M5 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M2.5 13c.5-4.5 9.5-4.5 10 0M11 4.5a2 2 0 0 1 0 4M12 10c1.5.5 2.3 1.5 2.5 3' },
+  users: {
+    x: 28,
+    y: 86,
+    name: 'Users',
+    icon: 'M5 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M2.5 13c.5-4.5 9.5-4.5 10 0M11 4.5a2 2 0 0 1 0 4M12 10c1.5.5 2.3 1.5 2.5 3',
+  },
   balancer: { x: 100, y: 86, name: 'Balancer', icon: 'M2 8h4M6 8c3 0 2-4.5 8-4.5M6 8c3 0 2 4.5 8 4.5M6 8h8' },
   apis: { x: 176, y: 86, name: 'APIs', icon: 'M6 4L2.5 8L6 12M10 4l3.5 4L10 12' },
-  postgres: { x: 258, y: 34, name: 'Postgres', icon: 'M3 4c0-2.5 10-2.5 10 0s-10 2.5-10 0v8c0 2.5 10 2.5 10 0V4M3 8c0 2.5 10 2.5 10 0' },
+  postgres: {
+    x: 258,
+    y: 34,
+    name: 'Postgres',
+    icon: 'M3 4c0-2.5 10-2.5 10 0s-10 2.5-10 0v8c0 2.5 10 2.5 10 0V4M3 8c0 2.5 10 2.5 10 0',
+  },
   redis: { x: 258, y: 138, name: 'Redis', icon: 'M9 1.5L3.5 9H8l-1 5.5L12.5 7H8z' },
-  workers: { x: 330, y: 86, name: 'Workers', icon: 'M8 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4' },
+  workers: {
+    x: 330,
+    y: 86,
+    name: 'Workers',
+    icon: 'M8 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4',
+  },
 };
 type Id = keyof typeof nodes;
 
 const wires = {
-  in: 'M50 86H78', toApi: 'M122 86H154', toPg: 'M198 76C224 76 214 34 236 34', toRedis: 'M198 96C224 96 214 138 236 138',
-  toWorkers: 'M280 34C308 34 330 42 330 64', toCache: 'M330 130C330 138 306 138 280 138',
+  in: 'M50 86H78',
+  toApi: 'M122 86H154',
+  toPg: 'M198 76C224 76 214 34 236 34',
+  toRedis: 'M198 96C224 96 214 138 236 138',
+  toWorkers: 'M280 34C308 34 330 42 330 64',
+  toCache: 'M330 130C330 138 306 138 280 138',
 };
 type Wire = keyof typeof wires;
 
 // A write goes all the way round; a read stops at the cache. Each hop is the wire taken and where it lands.
 const flows: [Wire, Id][][] = [
-  [['in', 'balancer'], ['toApi', 'apis'], ['toPg', 'postgres'], ['toWorkers', 'workers'], ['toCache', 'redis']],
-  [['in', 'balancer'], ['toApi', 'apis'], ['toRedis', 'redis']],
+  [
+    ['in', 'balancer'],
+    ['toApi', 'apis'],
+    ['toPg', 'postgres'],
+    ['toWorkers', 'workers'],
+    ['toCache', 'redis'],
+  ],
+  [
+    ['in', 'balancer'],
+    ['toApi', 'apis'],
+    ['toRedis', 'redis'],
+  ],
 ];
 const HOP = 0.42;
 
@@ -37,7 +66,10 @@ export default function Architecture() {
   useEffect(() => {
     if (!visible || still) return;
     const last = step === flows[flow].length;
-    const timer = setTimeout(() => setAt(last ? { flow: (flow + 1) % flows.length, step: 0 } : { flow, step: step + 1 }), last ? 1300 : step ? 520 : 700);
+    const timer = setTimeout(
+      () => setAt(last ? { flow: (flow + 1) % flows.length, step: 0 } : { flow, step: step + 1 }),
+      last ? 1300 : step ? 520 : 700,
+    );
     return () => clearTimeout(timer);
   }, [visible, still, flow, step]);
 
@@ -46,23 +78,49 @@ export default function Architecture() {
 
   return (
     <div className="viz arch">
-      <svg ref={svg} viewBox="0 0 360 180" role="img" aria-label="Design: users reach a load balancer in front of the API servers, backed by Postgres and Redis, with workers running queued jobs.">
+      <svg
+        ref={svg}
+        viewBox="0 0 360 180"
+        role="img"
+        aria-label="Design: users reach a load balancer in front of the API servers, backed by Postgres and Redis, with workers running queued jobs."
+      >
         {Object.entries(wires).map(([id, d], i) => (
-          <motion.path key={id} className={'wire' + (still ? ' on' : '')} d={d} initial={still ? false : { pathLength: 0 }} animate={seen ? { pathLength: 1 } : undefined} transition={{ duration: 0.5, delay: 0.15 + i * 0.08 }} />
+          <motion.path
+            key={id}
+            className={'wire' + (still ? ' on' : '')}
+            d={d}
+            initial={still ? false : { pathLength: 0 }}
+            animate={seen ? { pathLength: 1 } : undefined}
+            transition={{ duration: 0.5, delay: 0.15 + i * 0.08 }}
+          />
         ))}
         {taken.map(([wire]) => (
-          <motion.path key={flow + wire} className="wire on" d={wires[wire]} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ pathLength: { duration: HOP, ease: 'easeInOut' }, opacity: { duration: 0.05 } }} />
+          <motion.path
+            key={flow + wire}
+            className="wire on"
+            d={wires[wire]}
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ pathLength: { duration: HOP, ease: 'easeInOut' }, opacity: { duration: 0.05 } }}
+          />
         ))}
         {(Object.keys(nodes) as Id[]).map((id, i) => {
           const n = nodes[id];
           return (
-            <motion.g key={id} initial={still ? false : { opacity: 0, scale: 0.6 }} animate={seen ? { opacity: 1, scale: 1 } : undefined} transition={{ type: 'spring', stiffness: 260, damping: 18, delay: i * 0.08 }}>
+            <motion.g
+              key={id}
+              initial={still ? false : { opacity: 0, scale: 0.6 }}
+              animate={seen ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ type: 'spring', stiffness: 260, damping: 18, delay: i * 0.08 }}
+            >
               <g className={'tile' + (lit(id) ? ' lit' : '')}>
                 <g className="face-of">
                   <rect x={n.x - 22} y={n.y - 22} width="44" height="44" rx="12" />
                   <path d={n.icon} transform={`translate(${n.x - 10} ${n.y - 10}) scale(1.25)`} />
                 </g>
-                <text x={n.x} y={n.y + 37} textAnchor="middle">{n.name}</text>
+                <text x={n.x} y={n.y + 37} textAnchor="middle">
+                  {n.name}
+                </text>
               </g>
             </motion.g>
           );

@@ -6,26 +6,32 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "build:single": "tsc && vite build --mode single",
-    "contrib": "node scripts/contrib.mjs"
+    "typecheck": "tsc",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "bun run format:check && bun run typecheck",
+    "contrib": "bun scripts/contrib.mjs",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.3",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6",
-    "vite-plugin-singlefile": "^2.3.4"
+    "vite": "^8.4.6"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource/caveat": "^6.0.0",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource/caveat": "^6.0.1",
     "canvas-confetti": "^1.9.4",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "packageManager": "bun@1.5.0"
 }

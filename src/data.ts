@@ -3,7 +3,8 @@ export const profile = {
   name: 'Dinavahi Lohith Sai',
   alias: 'King Grey',
   role: 'Backend developer. Go, Rust, TypeScript.',
-  intro: 'I build backends in Go, Rust and TypeScript: APIs, data pipelines and developer tools. 16 months of internship experience at Hashira.io.',
+  intro:
+    'I build backends in Go, Rust and TypeScript: APIs, data pipelines and developer tools. 16 months of internship experience at Hashira.io.',
   status: 'Looking for SDE-1 backend roles in Go, Rust or TypeScript',
   photo: '', // import a picture and set it here to replace the initials
   email: 'lohitsaidev@gmail.com',
@@ -23,20 +24,36 @@ export const job = {
     ['Services and pipelines', 'Production Go and Rust services that watch and process trade data in real time.'],
     ['Merry', 'Overhauled the Go CLI that starts the test environment with Docker, and added a JSON-RPC server.'],
     ['Garden Analyzer', 'An MCP analytics bot that answers volume and user-growth questions without manual SQL.'],
-    ['Bots and alerts', 'A TypeScript arbitrage detector, a Twitter alert for trades over $10K and a Strava-to-Discord notifier.'],
+    [
+      'Bots and alerts',
+      'A TypeScript arbitrage detector, a Twitter alert for trades over $10K and a Strava-to-Discord notifier.',
+    ],
     ['Operations', 'Kept deployment scripts running on self-hosted Gitea.'],
   ],
 };
 
 export const education: { title: string; text: string; date: string; win?: boolean }[] = [
-  { title: '$1,000, 3rd place, Polkadot Cloud Hackathon', text: 'For TravelID 2.0. I led the Rust backend.', date: '', win: true },
+  {
+    title: '$1,000, 3rd place, Polkadot Cloud Hackathon',
+    text: 'For TravelID 2.0. I led the Rust backend.',
+    date: '',
+    win: true,
+  },
   { title: 'B.Tech, Computer Science & Data Science', text: 'NRI Institute of Technology, Agiripalli', date: '2026' },
   { title: 'Hackathon winner', text: 'INR 10,000, for a project called DawgCoin.', date: '' },
   { title: '1st place, college coding contest', text: 'Built a SQL-based mobile app in a team of four.', date: '' },
 ];
 
 export type ProjectId = 'travelid' | 'gopher' | 'daichi';
-export const projects: { id: ProjectId; name: string; line: string; detail: string[]; tags: string[]; links: [string, string][]; prize?: [string, string] }[] = [
+export const projects: {
+  id: ProjectId;
+  name: string;
+  line: string;
+  detail: string[];
+  tags: string[];
+  links: [string, string][];
+  prize?: [string, string];
+}[] = [
   {
     id: 'travelid',
     name: 'TravelID 2.0',
@@ -47,7 +64,11 @@ export const projects: { id: ProjectId; name: string; line: string; detail: stri
       'I led the Rust backend. It is my proudest project and my first win.',
     ],
     tags: ['Rust', 'Axum', 'PostgreSQL', 'Subxt'],
-    links: [['Code', 'https://github.com/lohit-dev/polkadot-hackathon'], ['Live site', 'https://travel-proof.vercel.app/'], ['Devpost', 'https://devpost.com/software/travelid-2-0-secure-travel-document-verification']],
+    links: [
+      ['Code', 'https://github.com/lohit-dev/polkadot-hackathon'],
+      ['Live site', 'https://travel-proof.vercel.app/'],
+      ['Devpost', 'https://devpost.com/software/travelid-2-0-secure-travel-document-verification'],
+    ],
   },
   {
     id: 'gopher',
@@ -76,16 +97,42 @@ export const pulls: { id: number; issue: number; title: string; status: 'Merged'
   { id: 2762, issue: 2702, title: 'Bookmarks scroll together with tabs when the sidebar overflows', status: 'Merged' },
   { id: 2435, issue: 2367, title: '⌘-click opens a bookmark in a new tab and keeps the menu open', status: 'Merged' },
 ];
+export const mergedCount = pulls.filter((p) => p.status === 'Merged').length;
 export const pullUrl = (id: number) => 'https://github.com/driceroland/Search/pull/' + id;
 export const issueUrl = (id: number) => 'https://github.com/driceroland/Search/issues/' + id;
 
-export const stack = ['Go', 'Rust', 'TypeScript', 'JavaScript', 'SQL', 'MCP', 'Swagger', 'Node.js', 'Express', 'WebSockets', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Docker', 'Docker Compose', 'Make', 'AWS', 'Gitea', 'React', 'Next.js', 'Tailwind', 'React Native', 'Expo'];
+// The stack, row by row, as it stands on a wide screen. Phones let the rows wrap by themselves.
+export const stackRows = [
+  ['Go', 'Rust', 'TypeScript', 'JavaScript', 'PostgreSQL'],
+  ['Docker', 'Docker Compose', 'REST APIs', 'Redis'],
+  ['SQL', 'MCP', 'Swagger', 'Node.js', 'Express'],
+  ['WebSockets', 'MySQL', 'MongoDB', 'Make'],
+  ['AWS', 'Gitea', 'React', 'Next.js'],
+  ['Tailwind', 'React Native', 'Expo'],
+];
 
-export const mainStack = ['Go', 'Rust', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Docker', 'Docker Compose', 'REST APIs', 'Redis'];
+// These are filled in from the start. The rest light up when tapped.
+export const mainStack = [
+  'Go',
+  'Rust',
+  'TypeScript',
+  'JavaScript',
+  'PostgreSQL',
+  'Docker',
+  'Docker Compose',
+  'REST APIs',
+  'Redis',
+];
 
-export const play = (id: string) => 'https://play.google.com/store/apps/details?id=' + id;
+export const playStore = (id: string) => 'https://play.google.com/store/apps/details?id=' + id;
 
 // Issues filed elsewhere that have no pull request yet. The title and state are refreshed from GitHub when the page loads.
 export const issues: { repo: string; name: string; id: number; title: string }[] = [
-  { repo: 'zed-industries/zed', name: 'Zed', id: 68558, title: 'Support per-component border tokens in theme_overrides (e.g., panel.border, pane.border, title_bar.border, status_bar.border)' },
+  {
+    repo: 'zed-industries/zed',
+    name: 'Zed',
+    id: 68558,
+    title:
+      'Support per-component border tokens in theme_overrides (e.g., panel.border, pane.border, title_bar.border, status_bar.border)',
+  },
 ];

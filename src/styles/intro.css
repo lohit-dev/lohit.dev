@@ -1,0 +1,44 @@
+.enter {
+  animation: enter 0.7s var(--ease) calc(var(--i) * 70ms) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-intro] .enter {
+  animation-play-state: paused;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border-radius: 0 0 28px 28px;
+}
+.intro > div {
+  display: grid;
+  justify-items: center;
+  color: var(--text);
+}
+.intro .ink {
+  max-width: 86vw;
+  height: auto;
+}
+.intro > div > svg:last-child {
+  width: min(300px, 62vw);
+  height: 24px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
