@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import pdf from '../assets/resume.pdf?url';
-import page from '../assets/resume.webp';
 import { button, overlay, primaryButton, scrim } from './classes';
 import { useModal } from '../hooks/useModal';
 
@@ -51,7 +49,7 @@ export default function Resume() {
                 data-button
                 data-primary
                 className={primaryButton + ' phone:px-3'}
-                href={pdf}
+                href="/resume/resume.pdf"
                 download="Dinavahi-Lohith-Sai-resume.pdf"
               >
                 Download PDF
@@ -63,7 +61,7 @@ export default function Resume() {
             <div className="overflow-auto overscroll-contain rounded-lg bg-white">
               <img
                 className="block h-auto w-full"
-                src={page}
+                src="/resume/resume.webp"
                 alt="Résumé of Dinavahi Lohith Sai, one page. The same details are on this site."
               />
             </div>

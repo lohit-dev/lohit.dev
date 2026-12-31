@@ -4,25 +4,27 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { playStore } from '../data';
 import Out from '../components/Out';
-import poketto from '../assets/poketto.webp';
-import flow from '../assets/flownotes.svg';
-import snake from '../assets/snake.webp';
 
 const apps = [
-  { name: 'Poketto', line: 'An expense tracker that needs no internet.', icon: poketto, id: 'com.king_grey.pokit' },
+  {
+    name: 'Poketto',
+    line: 'An expense tracker that needs no internet.',
+    icon: '/icons/poketto.webp',
+    id: 'com.king_grey.pokit',
+  },
   {
     name: 'Flow Notes',
     line: 'Offline notes with folders, pins and search. Peaked at 60 monthly active users.',
-    icon: flow,
+    icon: '/icons/flow-notes.svg',
     id: 'com.king_grey.notes_app',
   },
-  { name: 'Retro-Snake', line: 'The classic snake game.', icon: snake, id: 'com.king_grey.retro_snake' },
+  {
+    name: 'Retro-Snake',
+    line: 'The classic snake game.',
+    icon: '/icons/retro-snake.webp',
+    id: 'com.king_grey.retro_snake',
+  },
 ];
-// Every screen comes in each colour, light and dark: {app}-{mode}-{colour}-{number}.webp
-const files = import.meta.glob('../assets/screens/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<
-  string,
-  string
->;
 // Both apps share these colour schemes. Each dot is the scheme's main colour.
 const colours = [
   ['Violet', '#4a44c6'],
@@ -106,9 +108,8 @@ export default function Apps() {
   const [dark, setDark] = useState(false);
   const app = galleries[tab];
   const shots = app.screens.map((screen, i) => ({
-    src: files[
-      `../assets/screens/${app.key}-${dark ? 'dark' : 'light'}-${colours[colour][0].toLowerCase()}-${i + 1}.webp`
-    ],
+    // Files in public/screens are named {app}-{mode}-{colour}-{number}.webp
+    src: '/screens/' + [app.key, dark ? 'dark' : 'light', colours[colour][0].toLowerCase(), i + 1].join('-') + '.webp',
     alt: `${app.name} ${screen} screen with sample data`,
   }));
   return (

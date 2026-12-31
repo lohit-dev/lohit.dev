@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, AnimatePresence, motion, useMotionValue, useSpring, useTransform, useVelocity } from 'motion/react';
-import front from '../../assets/avatar-front.webp';
-import back from '../../assets/avatar-back.webp';
 import { fly, type Shot } from './flight';
 import { courtAround, nextSpot } from './physics';
 import { party } from '../../lib/party';
@@ -169,10 +167,10 @@ export default function Avatar() {
           transition={{ type: 'spring', stiffness: 130, damping: 15 }}
         >
           <span className={face}>
-            <img className="size-full object-cover" src={front} alt="" draggable={false} />
+            <img className="size-full object-cover" src="/avatar/front.webp" alt="" draggable={false} />
           </span>
           <span className={face + ' [transform:rotateY(180deg)]'}>
-            <img className="size-full object-cover" src={back} alt="" draggable={false} />
+            <img className="size-full object-cover" src="/avatar/back.webp" alt="" draggable={false} />
           </span>
         </motion.span>
       </motion.button>

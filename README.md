@@ -26,8 +26,7 @@ TypeScript, React, Tailwind CSS, Motion, Vite, Bun, Prettier, Husky, Docker, Git
 | `src/features`         | One folder for each bigger thing: basketball, dock, hero, open source, projects, stack |
 | `src/components`       | Small pieces used in several places                                                    |
 | `src/hooks`, `src/lib` | Shared hook and plain TypeScript helpers                                               |
-| `src/assets`           | Images the code imports, so Vite can rename them for caching                           |
-| `public`               | Files that need a fixed address, such as the social preview image                      |
+| `public`               | Images, app screenshots and the résumé, served at fixed addresses                      |
 | `src/styles`           | Global CSS only: base elements, keyframes and the theme colours                        |
 
 Styling is Tailwind classes in the components. The one exception is the stack's tray (`features/stack/stack.css`), because `tray.ts` switches its classes on and off.

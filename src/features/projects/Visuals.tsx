@@ -4,12 +4,7 @@ import type { ProjectId } from '../../data';
 import { badge } from '../../components/classes';
 import Architecture from './Architecture';
 
-const screens = Object.values(
-  import.meta.glob('../../assets/daichi/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<
-    string,
-    string
-  >,
-);
+const screens = ['1-home', '2-anime-details', '3-discover', '4-library'].map((name) => '/daichi/' + name + '.webp');
 const screenNames = ['home', 'anime details', 'discover', 'library'];
 
 // The frame every project picture sits in.

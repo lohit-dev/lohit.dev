@@ -1,6 +1,3 @@
-import flowNotes from '../../assets/flownotes.svg';
-import poketto from '../../assets/poketto.webp';
-import snake from '../../assets/snake.webp';
 import { mergedCount } from '../../data';
 import { party } from '../../lib/party';
 
@@ -32,7 +29,7 @@ export default function Highlights() {
       into Search browser and put{' '}
       <a className={link + ' group whitespace-nowrap'} href="#apps">
         <span className="mr-2 inline-flex align-[-0.25em]" aria-hidden="true">
-          {[flowNotes, poketto, snake].map((src) => (
+          {['/icons/flow-notes.svg', '/icons/poketto.webp', '/icons/retro-snake.webp'].map((src) => (
             <img
               key={src}
               className="-ml-[0.3em] size-[1.25em] rounded-[28%] object-cover [transition:translate_0.35s_var(--ease),rotate_0.35s_var(--ease)] first:ml-0 group-hover:first:-rotate-10 group-hover:first:[translate:-4px_-3px] group-hover:last:rotate-10 group-hover:last:[translate:4px_-3px]"
