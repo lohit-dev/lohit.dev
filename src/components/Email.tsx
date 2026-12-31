@@ -19,7 +19,7 @@ export default function Email() {
   }
   return (
     // The wrapper takes the whole row, so the button stays only as wide as its words.
-    <div className="basis-full">
+    <div className="basis-full phone:col-span-2">
       <button
         className="flex min-h-11 items-center gap-2.5 text-[14px] text-muted hover:text-ink"
         onClick={copy}

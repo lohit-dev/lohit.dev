@@ -5,7 +5,7 @@ import Note from '../components/Note';
 
 // Every line in the drawings below is drawn the same way.
 const art =
-  'mb-1.5 size-14 overflow-visible fill-accent [&_path]:fill-none [&_path]:stroke-accent [&_path]:stroke-4 ' +
+  'mb-1.5 size-14 phone:row-span-2 phone:mb-0 phone:size-8 overflow-visible fill-accent [&_path]:fill-none [&_path]:stroke-accent [&_path]:stroke-4 ' +
   '[&_path]:[stroke-linecap:round] [&_path]:[stroke-linejoin:round]';
 
 // One small moving drawing per kind of work, in the order of job.work.
@@ -86,7 +86,7 @@ export default function Experience() {
           <span className="relative mr-2.5 inline-block">
             <b
               ref={months}
-              className="mr-1.5 inline-block min-w-[2ch] text-right text-[clamp(84px,22vw,128px)] font-semibold tracking-[-0.06em] tabular-nums"
+              className="mr-1.5 inline-block min-w-[2ch] text-right text-[clamp(84px,22vw,128px)] font-semibold tracking-[-0.06em] tabular-nums phone:text-[56px]"
             >
               16
             </b>
@@ -110,7 +110,7 @@ export default function Experience() {
           <li
             key={title}
             data-reveal
-            className="grid content-start gap-1.5 rounded-[14px] bg-card p-4.5 first:col-[1/-1]"
+            className="grid content-start gap-1.5 rounded-[14px] bg-card p-4.5 first:col-[1/-1] phone:grid-cols-[32px_minmax(0,1fr)] phone:gap-x-3.5 phone:p-4 phone:[&>p]:col-start-2"
           >
             <svg className={art} viewBox="0 0 64 64" aria-hidden="true">
               {drawings[i]}

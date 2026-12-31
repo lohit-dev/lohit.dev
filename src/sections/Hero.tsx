@@ -35,7 +35,7 @@ export default function Hero() {
       <p className={block + ' flex items-center gap-2.5 text-[14px]'} style={order(4)}>
         {profile.status}
       </p>
-      <div className={block} style={order(5)}>
+      <div className={block + ' phone:w-full'} style={order(5)}>
         <Contact />
       </div>
     </header>

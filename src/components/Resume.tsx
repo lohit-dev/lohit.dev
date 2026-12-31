@@ -4,8 +4,14 @@ import { AnimatePresence, motion } from 'motion/react';
 import { button, overlay, primaryButton, scrim } from './classes';
 import { useModal } from '../hooks/useModal';
 
+const pdf = '/resume/resume.pdf';
+
 // Any button can open the résumé with openResume().
-export const openResume = () => dispatchEvent(new Event('open-resume'));
+export function openResume() {
+  // A whole page is too small to read in a popup on a phone, so the PDF opens by itself there.
+  if (matchMedia('(max-width: 560px)').matches) return location.assign(pdf);
+  dispatchEvent(new Event('open-resume'));
+}
 
 export default function Resume() {
   const [open, setOpen] = useState(false);
@@ -49,7 +55,7 @@ export default function Resume() {
                 data-button
                 data-primary
                 className={primaryButton + ' phone:px-3'}
-                href="/resume/resume.pdf"
+                href={pdf}
                 download="Dinavahi-Lohith-Sai-resume.pdf"
               >
                 Download PDF

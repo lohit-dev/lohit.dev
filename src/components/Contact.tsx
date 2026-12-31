@@ -6,7 +6,7 @@ import { openResume } from './Resume';
 
 export default function Contact() {
   return (
-    <div className={buttonRow}>
+    <div className={buttonRow + ' phone:grid phone:w-full phone:grid-cols-2'}>
       {profile.email && (
         <a data-button data-primary className={primaryButton} href={'mailto:' + profile.email}>
           Email me

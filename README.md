@@ -59,3 +59,5 @@ docker run --rm -p 8080:80 lohit.dev
 Facts, links and pull requests live in `src/data/index.ts`.
 
 The handwritten notes are letter outlines in `src/data/letters.json`. To add a phrase, put it in `scripts/letters.py` and run `python3 scripts/letters.py` (needs `fonttools` and `brotli`).
+
+The résumé is `scripts/resume.html`. To change it, edit that file, open it in Chrome and print it to PDF (no margins) over `public/resume/resume.pdf`, then replace `public/resume/resume.webp` with a picture of the page. It uses the Carlito font.
